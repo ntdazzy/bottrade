@@ -32,6 +32,7 @@ void Bot3ProjectPreparationToEvaluation(const Bot3PreparationInputs &inputs,
    loop.submission.omit_real_sl_tp=preparation.native_6d510;
    loop.delete_expired=preparation.virtual_expiration;
    loop.confirmation_frame=(ENUM_TIMEFRAMES)inputs.entry.confirmation_frame;
+   loop.maximum_positions=inputs.native_6d2e4;
    loop.older_width=preparation.older_width;
    loop.recent_width=preparation.recent_width;
    loop.last_shift=preparation.last_shift;
@@ -108,10 +109,10 @@ void Bot3SetupAndProjectEvaluation(const uint index,
                                    Bot3NfpExecution &execution,
                                    Bot3PendingRestoreSettings &restore,
                                    Bot3EntryLoopSettings &loop,
-                                   Bot3LevelCacheSettings &levels)
+                                   Bot3LevelCacheSettings &levels,const uchar use_high_low_trailing=1)
 {
    Bot3SetupStrategy(index,adjustments,inputs,context_inputs,
-                     profile_state,context_state,preparation);
+                     profile_state,context_state,preparation,use_high_low_trailing);
    Bot3ProjectPreparationToEvaluation(inputs,preparation,context_state,
                                       context_inputs.base_magic,execution,
                                       restore,loop,levels);
@@ -130,7 +131,7 @@ Bot3EntryLevelDecision Bot3SetupAndEvaluate(const uint index,const uchar &strate
                                             const Bot3ReleaseFilterSettings &cpi_settings,Bot3ReleaseFilterState &cpi,
                                             Bot3NewsEvents &events,MqlDateTime &cached_calendar,
                                             const long &nfp_history[],const long &interest_history[],const long &cpi_history[],
-                                            Bot3NewsSelection &selection,const Bot3FridaySettings &friday,uchar &friday_closed,
+                                            Bot3NewsSelection &selection,Bot3FridaySettings &friday,uchar &friday_closed,
                                             Bot3SpreadSettings &spread_settings,double &spread,
                                             Bot3PendingQueue &queue,Bot3PendingRestoreSettings &restore,
                                             Bot3LevelCacheSettings &level_settings,
@@ -141,15 +142,17 @@ Bot3EntryLevelDecision Bot3SetupAndEvaluate(const uint index,const uchar &strate
                                             long &last_check,long &last_deal_time,const string &suffix,
                                             const double &weight_denominator,const uchar &enabled[],double &volumes[],
                                             const uchar &panel_show,const uchar &panel_tester,const double &panel_manual_lots,
-                                            const uchar &day_switch_filter,const double &balance_change_percent,
+                                            const uchar &day_switch_filter,double &balance_change_percent,
                                             double &previous_balance,Bot3EvaluationPrefixSettings &prefix,
                                             Bot3EvaluationPrefixState &state,Bot3DisplayState &display)
 {
    Bot3SetupAndProjectEvaluation(index,adjustments,inputs,context_inputs,profile_state,context_state,
-                                 preparation,execution,restore,loop_settings,level_settings);
+                                 preparation,execution,restore,loop_settings,level_settings,prefix.management.high_low_eligible);
    Bot3ProjectEvaluationControls(profile_state,context_state,preparation,spread_settings,
                                  volume_settings,volume_state,prefix);
    cached_calendar=preparation.calendar;
+   friday.hour=preparation.native_6d50c;
+   balance_change_percent=preparation.native_6d618;
    spread=preparation.spread;
    current_index=preparation.strategy_index;
    // The native caller reads the live enable byte after preparation returns.
@@ -167,6 +170,8 @@ Bot3EntryLevelDecision Bot3SetupAndEvaluate(const uint index,const uchar &strate
    preparation.stop_distance=restore.sl_distance;
    preparation.target_distance=restore.tp_distance;
    preparation.calendar=cached_calendar;
+   preparation.native_6d50c=friday.hour;
+   preparation.native_6d618=balance_change_percent;
    preparation.spread=spread;
    preparation.strategy_index=current_index;
    preparation.expiration=(long)restore.expiration_base;

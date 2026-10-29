@@ -1,3 +1,23 @@
+Đã nối nạp chiến lược → chuẩn bị → đánh giá thật trên cùng bộ nhớ:
+`b3-setup-evaluation-20261030-r5` khớp **28/28 ca**, đủ 9 chiến lược,
+cờ dời dừng theo đỉnh/đáy bật/tắt và các ca tạo biến thiên thông số.
+Có 3.854 lời gọi, 20 lần gửi giả, 2 lần sửa; 4 ca đi tới nến mới,
+bảng lịch sử và dọn kết quả. Mỗi ca chạy một chiến lược, trả về đúng
+nơi gọi, dọn 8 chuỗi và khôi phục 15 thanh ghi; chưa là vòng nhiều
+chiến lược hoặc EA đầy đủ. Trạng thái quyền dùng gốc giữ nguyên.
+
+| Phần sửa | Bằng chứng gốc | Nguồn và cách kiểm |
+|---|---|---|
+| Giới hạn số vị thế | `0x6d2e4` | `Bot3EvaluationBridge.mqh` lấy từ cấu hình vừa nạp; so trước mỗi lời gọi. |
+| Giờ cuối tuần, ngưỡng đổi số dư | `0x6d50c`, `0x6d618` | Nối từ chuẩn bị và chép ngược sau đánh giá; giữ chung giá trị giữa các bước. |
+| Dừng lỗ theo `UseHL_TrailingSL` | So byte `0x1d6fa0` tại `0x1c385`/`0x1b23b` | `Bot3RuntimeProfile.mqh`: khi tắt, chiến lược chỉ số 2 dùng 600, chỉ số 3 dùng 700; khi bật dùng 700/800, trước điều chỉnh/tạo biến thiên. |
+
+Nguồn kiểm `b3-setup-evaluation-check-20261030-r6` và 7 bộ biên
+dịch kiểm các cách gọi cũ đều **0 lỗi, 0 cảnh báo**. Các hàm gọi
+riêng vẫn mặc định cờ dời dừng bật như các phép kiểm cũ; đường
+chuẩn bị → đánh giá truyền cờ thực tế.
+[Kết quả tại máy](bang-chung/kiem-quan-ly-vi-the/b3-setup-evaluation-20261030-r5/comparison.json).
+
 Đã kiểm phần đánh giá đến đoạn trả về thật:
 `b3-observed-return-20261030-r1` khớp **57/57 ca**, 11.519 lời gọi,
 93 yêu cầu gửi giả, 36 lần sửa và 11 lần đóng. Mỗi ca chạy đủ 8

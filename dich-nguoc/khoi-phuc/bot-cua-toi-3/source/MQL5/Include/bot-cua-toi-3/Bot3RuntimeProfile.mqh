@@ -50,13 +50,21 @@ uint Bot3ProfileNextSeed(const uint seed)
 }
 
 void Bot3LoadRuntimeProfile(const uint index,const Bot3ProfileAdjustments &adjustments,
-                            Bot3PreparationInputs &inputs,Bot3ProfileRuntimeState &state)
+                            Bot3PreparationInputs &inputs,Bot3ProfileRuntimeState &state,
+                            const uchar use_high_low_trailing=1)
 {
    if(index>=9) return;
 
    Bot3DistanceInputs base;
    ZeroMemory(base);
    if(!Bot3LoadBaseDistances((int)index,base)) return;
+   // 0x1c385/0x1b23b read UseHL_TrailingSL before stop adjustment/randomization.
+   // The default retains the enabled setting used by the standalone profile tests.
+   if(use_high_low_trailing==0)
+   {
+      if(index==2) base.stop_distance=600.0;
+      else if(index==3) base.stop_distance=700.0;
+   }
 
    int indicator_period[9]={16,41,5,16,24,20,28,11,12};
    int indicator_timeframe[9]={16408,16408,16408,16408,16408,16408,16385,16408,16408};
