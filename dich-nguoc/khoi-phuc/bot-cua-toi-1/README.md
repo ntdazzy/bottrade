@@ -1,3 +1,20 @@
+Đã nối chặn lỗ trong ngày với kiểm H1, hai đường xử lý và trả về:
+`Bot1DailyTickFlow.mqh`, lượt `b1-daily-tick-flow-20261030-r2`
+khớp **13/13 ca**, 12.718 lời gọi; 6 ca bị chặn thoát thật mà
+không chạy H1/bảng cuối. Các ca tiếp tục có 34 lượt đánh giá/
+trả về. So 72 yêu cầu gửi giả, gồm 2 yêu cầu đóng; 4 lần chạy
+nguyên thân đóng vị thế/xóa lệnh chờ do vượt ngưỡng. Có ngày
+mới, cờ chặn sẵn, ngưỡng bằng/vượt, lịch sử và lỗi chọn lịch sử.
+Giữ chung bộ nhớ từ `0x11bd6` tới `0x16da0`. Nguồn kiểm
+`b1-daily-tick-flow-check-20261030-r2` và toàn bộ phần nguồn
+`b1-all-headers-api-20261030-r3`: **0 lỗi, 0 cảnh báo**.
+R2 dùng lại kết quả MQL5 r1 sau kiểm đúng nguồn/ca/bản dựng/tệp;
+sửa bộ ghi thông báo phía gốc trước khi đóng. Đối số gọi đầu,
+trạng thái và phản hồi dịch vụ được cấp. Còn phần trước gồm
+vốn/giờ/quyền dùng, nối khởi động, đủ nhánh lỗi, ảnh bảng và
+hai EA hoàn chỉnh.
+[Kết quả tại máy](bang-chung/kiem-quan-ly-vi-the/b1-daily-tick-flow-20261030-r2/comparison.json).
+
 Đã nối kiểm nến H1 trước hai đường xử lý tới bảng/số dư và trả về:
 `Bot1HourlyTickFlow.mqh`, lượt `b1-hourly-tick-flow-20261030-r1`
 khớp **9/9 ca**, 10.791 lời gọi, 15 lần đọc H1, 29 lượt đánh giá/
