@@ -29,6 +29,9 @@ bool MockTick(const string symbol,MqlTick &tick)
 bool MockMargin(const ENUM_ORDER_TYPE type,const string symbol,const double volume,const double price,double &margin)
 { margin=required_margin;Trace(7,13,(ulong)type,TextHash(symbol),ValueBits(volume),ValueBits(price),(ulong)calc_ok,ValueBits(margin));return calc_ok; }
 void MockPrint(const string message) { messages++; }
+// Typed message overloads are counted only; text formatting is verified by Bot1SetupEvaluationCheck.
+void MockPrint(const string a,const string b,const string c,const int error) { messages++; }
+void MockPrint(const string a,const string b,const string c,const double volume,const string d,const string e,const string f,const int error) { messages++; }
 #define AccountInfoString MockString
 #define AccountInfoDouble MockDouble
 #define SymbolInfoTick MockTick

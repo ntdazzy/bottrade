@@ -10,9 +10,9 @@ bool Bot1MarginAvailable(const string symbol,const double volume,const ENUM_ORDE
    double free=AccountInfoDouble(ACCOUNT_MARGIN_FREE);
    double required=0.0;
    if(!OrderCalcMargin(type,symbol,volume,price,required))
-   { Print("Margin calculation failed");return false; }
+   { Print("Error in ","CheckMoneyForTrade"," code=",GetLastError());return false; }
    if(required>free)
-   { Print("Insufficient margin");return false; }
+   { Print("Not enough money for ",EnumToString(type)," ",volume," ",symbol," Error code=",GetLastError());return false; }
    return true;
 }
 bool Bot1MarginGuard(const string symbol,const ENUM_ORDER_TYPE type,const double volume)
@@ -24,8 +24,10 @@ bool Bot1MarginGuard(const string symbol,const ENUM_ORDER_TYPE type,const double
       double equity=AccountInfoDouble(ACCOUNT_EQUITY);
       double units=volume/0.01;
       if(units==0.0) return false;
-      if(equity/units<70.0 || AccountInfoDouble(ACCOUNT_MARGIN_FREE)/units<70.0)
-      { Print("Insufficient funds per volume unit");return false; }
+      if(equity/units<70.0)
+      { Print("equity too low");return false; }
+      if(AccountInfoDouble(ACCOUNT_MARGIN_FREE)/units<70.0)
+      { Print("free margin too low");return false; }
    }
    return Bot1MarginAvailable(symbol,volume,type);
 }

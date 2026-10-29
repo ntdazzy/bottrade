@@ -1,3 +1,13 @@
+Đã kiểm thêm tạo lệnh chờ mua/bán: `b1-setup-evaluation-20261029-r13`
+khớp **31/31 ca**, gồm 15 yêu cầu tạo lệnh chờ, 42 yêu cầu sửa vị thế
+và 8 yêu cầu đóng qua dịch vụ giả. Có ca gửi lỗi/gửi lại và bốn nhánh
+thiếu vốn/ký quỹ hoặc lỗi tính ký quỹ; đã sửa đúng bốn thông báo gốc.
+Kết quả trả lời gửi được đối chiếu trước khi ghi vào báo cáo. Bản ghi
+đọc theo từng phần và được nén ngay khi tạo. Bảy bộ kiểm cũ cùng
+112 tệp `.mqh` đều biên dịch 0 lỗi, 0 cảnh báo. Còn vòng nhiều chiến
+lược, lịch sử chung và phép so hai EA hoàn chỉnh.
+[Kết quả tại máy](bang-chung/kiem-quan-ly-vi-the/b1-setup-evaluation-20261029-r13/comparison.json).
+
 Đã nối thân thật của phần nạp chiến lược, chuẩn bị và đánh giá giao
 dịch trên cùng bộ nhớ: `b1-setup-evaluation-20261029-r9` khớp
 **24/24 ca**, đủ 8 chỉ số chiến lược; 41 lần sửa vị thế qua lệnh giả,
@@ -5,8 +15,8 @@ dịch trên cùng bộ nhớ: `b1-setup-evaluation-20261029-r9` khớp
 giữ đúng ngăn xếp và 15 thanh ghi. Đã sửa ba giá trị bị bỏ sót khi
 nối: giờ cuối tuần `0x62414`, cờ quản lý theo giá `0x62490` và ngưỡng
 đổi số dư `0x62528`. 112 tệp `.mqh` biên dịch 0 lỗi, 0 cảnh báo.
-Mỗi ca vẫn chỉ chạy một chiến lược; còn kiểm thêm việc phát sinh
-lệnh mới, ghép vòng nhiều chiến lược, lịch sử dùng chung và toàn EA.
+Mỗi ca vẫn chỉ chạy một chiến lược; phần tạo lệnh mới đã kiểm thêm
+ở đầu trang. Còn ghép vòng nhiều chiến lược, lịch sử dùng chung và toàn EA.
 Hai byte quyền dùng giữ nguyên.
 [Kết quả tại máy](bang-chung/kiem-quan-ly-vi-the/b1-setup-evaluation-20261029-r9/comparison.json).
 

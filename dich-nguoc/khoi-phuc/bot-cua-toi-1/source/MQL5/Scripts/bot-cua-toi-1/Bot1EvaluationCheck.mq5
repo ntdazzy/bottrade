@@ -7,6 +7,8 @@ void EntryEffect(const int api,const long property=-1);
 void MockPrint(const string a,const string b,const string c);
 void MockPrint(const string a,const int b,const string c,const int d,const string e,const long f,const string g);
 void MockPrint(const string a,const string b,const string c,const string d,const string e,const string f);
+void MockPrint(const string a,const string b,const string c,const int error);
+void MockPrint(const string a,const string b,const string c,const double volume,const string d,const string e,const string f,const int error);
 double MockAccountDouble(const ENUM_ACCOUNT_INFO_DOUBLE property);
 datetime MockGlobalSet(const string name,const double value);
 string MockAccountString(const ENUM_ACCOUNT_INFO_STRING property);
@@ -607,6 +609,10 @@ void MockPrint(const string a,const string b,const string c)
 { Begin();End(10,3,0,0,0,a,b,c); }
 void MockPrint(const string a,const int b,const string c,const int d,const string e,const long f,const string g)
 { Begin();End(10,7,(ulong)(long)b,(ulong)(long)d,(ulong)f,a,c,e,g); }
+void MockPrint(const string a,const string b,const string c,const int error)
+{Begin();End(53,(ulong)(long)error,0,0,0,a,b,c);}
+void MockPrint(const string a,const string b,const string c,const double volume,const string d,const string e,const string f,const int error)
+{Begin();uint last=SourceError();int size=8+2*(StringLen(e)+StringLen(f));Header(54,Bits(volume),(ulong)(long)error,0,0,a,b,c,d,size);Text(e);Text(f);FileWriteInteger(TapeFile,(int)last);}
 int OnStart()
 {
    if(CheckRun=="") return 1;

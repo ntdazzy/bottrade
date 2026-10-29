@@ -1,4 +1,5 @@
 #property strict
+double BrokerFunds,BrokerFree,BrokerRequired;int BrokerCalcOk,BrokerError;
 input string CheckRun="";
 datetime MockBarTime(const string symbol,const ENUM_TIMEFRAMES timeframe,const int shift);
 double MockHigh(const string symbol,const ENUM_TIMEFRAMES timeframe,const int shift);
@@ -7,6 +8,8 @@ void EntryEffect(const int api,const long property=-1);
 void MockPrint(const string a,const string b,const string c);
 void MockPrint(const string a,const int b,const string c,const int d,const string e,const long f,const string g);
 void MockPrint(const string a,const string b,const string c,const string d,const string e,const string f);
+void MockPrint(const string a,const string b,const string c,const int error);
+void MockPrint(const string a,const string b,const string c,const double volume,const string d,const string e,const string f,const int error);
 double MockAccountDouble(const ENUM_ACCOUNT_INFO_DOUBLE property);
 datetime MockGlobalSet(const string name,const double value);
 string MockAccountString(const ENUM_ACCOUNT_INFO_STRING property);
@@ -559,7 +562,7 @@ long MockSymbolInteger(const string symbol,const ENUM_SYMBOL_INFO_INTEGER proper
 bool MockSymbolInteger(const string symbol,const ENUM_SYMBOL_INFO_INTEGER property,long &value)
 { Begin();value=(RestoreData[5]==7 && property==SYMBOL_ORDER_MODE) ? 0 : 63;if(RestoreData[5]==7 && property==SYMBOL_ORDER_MODE) SetSdkError(3);End(29,(ulong)property,(ulong)value,1,0,symbol);return true; }
 double MockSymbolDouble(const string symbol,const ENUM_SYMBOL_INFO_DOUBLE property)
-{ Begin();double value=property==SYMBOL_TRADE_TICK_VALUE ? 1. : (property==SYMBOL_VOLUME_MIN || property==SYMBOL_VOLUME_STEP || property==SYMBOL_POINT ? .01 : (property==SYMBOL_VOLUME_MAX ? 100. : (property==SYMBOL_BID ? 100. : 101.)));End(27,(ulong)property,Bits(value),0,0,symbol);return value; }
+{ Begin();double value=property==SYMBOL_TRADE_TICK_VALUE ? 1. : (property==SYMBOL_VOLUME_MIN || property==SYMBOL_VOLUME_STEP || property==SYMBOL_POINT ? .01 : (property==SYMBOL_VOLUME_MAX ? 100. : (property==SYMBOL_BID ? Number((ulong)WideData[8]) : Number((ulong)WideData[7]))));End(27,(ulong)property,Bits(value),0,0,symbol);return value; }
 bool MockTick(const string symbol,MqlTick &tick)
 {
    Begin();if(PrefixData[4]!=0) { ZeroMemory(tick);tick.bid=Number((ulong)WideData[8]);tick.ask=Number((ulong)WideData[7]); }
@@ -622,12 +625,12 @@ datetime MockBarTime(const string symbol,const ENUM_TIMEFRAMES timeframe,const i
 }
 double MockHigh(const string symbol,const ENUM_TIMEFRAMES timeframe,const int shift)
 {
-   Begin();double value=shift>=0 && shift<16 ? HighValues[shift] : 0.;HighCalls++;
+   Begin();double value=shift>=0 ? HighValues[MathMin(shift,15)] : 0.;HighCalls++;
    End(36,(ulong)(long)timeframe,(ulong)(long)shift,Bits(value),0,symbol);EntryEffect(36);return value;
 }
 double MockLow(const string symbol,const ENUM_TIMEFRAMES timeframe,const int shift)
 {
-   Begin();double value=shift>=0 && shift<16 ? LowValues[shift] : 0.;LowCalls++;
+   Begin();double value=shift>=0 ? LowValues[MathMin(shift,15)] : 0.;LowCalls++;
    End(37,(ulong)(long)timeframe,(ulong)(long)shift,Bits(value),0,symbol);EntryEffect(37);return value;
 }
 void MockPrint(const string a,const string b,const string c,const string d,const string e,const string f)
@@ -636,7 +639,7 @@ void MockPrint(const string a,const string b,const string c,const string d,const
    Header(10,6,0,0,0,a,b,c,d,size);Text(e);Text(f);FileWriteInteger(TapeFile,(int)error);
 }
 double MockAccountDouble(const ENUM_ACCOUNT_INFO_DOUBLE property)
-{ Begin();double value=property==ACCOUNT_EQUITY ? 11000. : 10000.;End(38,(ulong)property,Bits(value));return value; }
+{ Begin();double value=property==ACCOUNT_MARGIN_FREE ? BrokerFree : BrokerFunds;End(38,(ulong)property,Bits(value));return value; }
 datetime MockGlobalSet(const string name,const double value)
 { Begin();End(39,Bits(value),0,0,0,name);return 0; }
 string MockAccountString(const ENUM_ACCOUNT_INFO_STRING property)
@@ -645,8 +648,8 @@ long MockAccountInteger(const ENUM_ACCOUNT_INFO_INTEGER property)
 { Begin();long value=LoopData[22];End(41,(ulong)property,(ulong)value);return value; }
 bool MockMargin(const ENUM_ORDER_TYPE type,const string symbol,const double volume,const double price,double &margin)
 {
-   Begin();margin=100.;uint error=SourceError();Header(42,(ulong)type,Bits(volume),Bits(price),1,symbol,NULL,NULL,NULL,8);
-   Word(Bits(margin));FileWriteInteger(TapeFile,(int)error);return true;
+   Begin();margin=BrokerRequired;SetSdkError(BrokerError);uint error=SourceError();Header(42,(ulong)type,Bits(volume),Bits(price),(ulong)BrokerCalcOk,symbol,NULL,NULL,NULL,8);
+   Word(Bits(margin));FileWriteInteger(TapeFile,(int)error);return BrokerCalcOk!=0;
 }
 string MockPanelDoubleText(const double value,const int digits)
 {
@@ -678,6 +681,10 @@ void MockPrint(const string a,const string b,const string c)
 { Begin();End(10,3,0,0,0,a,b,c); }
 void MockPrint(const string a,const int b,const string c,const int d,const string e,const long f,const string g)
 { Begin();End(10,7,(ulong)(long)b,(ulong)(long)d,(ulong)f,a,c,e,g); }
+void MockPrint(const string a,const string b,const string c,const int error)
+{Begin();End(53,(ulong)(long)error,0,0,0,a,b,c);}
+void MockPrint(const string a,const string b,const string c,const double volume,const string d,const string e,const string f,const int error)
+{Begin();uint last=SourceError();int size=8+2*(StringLen(e)+StringLen(f));Header(54,Bits(volume),(ulong)(long)error,0,0,a,b,c,d,size);Text(e);Text(f);FileWriteInteger(TapeFile,(int)last);}
 bool MockHistorySelect(const datetime from,const datetime to)
 { Begin();End(47,(ulong)from,(ulong)to,1);return true; }
 int MockHistoryTotal() { Begin();End(48,2);return 2; }
@@ -728,7 +735,7 @@ int OnStart()
       for(int i=0;i<16;i++) LowValues[i]=FileReadDouble(file);
       for(int i=0;i<23;i++) LoopData[i]=FileReadLong(file);ZeroMemory(LoopSettings);ZeroMemory(LoopState);ZeroMemory(VolumeSettings);ZeroMemory(VolumeState);
       for(int i=0;i<11;i++) ActiveData[i]=FileReadLong(file);
-      for(int i=0;i<16;i++) PrefixData[i]=FileReadLong(file);int S_SetupId=FileReadInteger(file),S_SetupIndex=FileReadInteger(file),S_SetupHl=FileReadInteger(file);uint S_SetupSeed=(uint)FileReadInteger(file);Bot1ProfileAdjustments S_Adjustments;S_Adjustments.randomization=FileReadDouble(file);S_Adjustments.price_delta=FileReadDouble(file);S_Adjustments.stop_delta=FileReadDouble(file);S_Adjustments.target_delta=FileReadDouble(file);S_Adjustments.trail_delta=FileReadDouble(file);
+      for(int i=0;i<16;i++) PrefixData[i]=FileReadLong(file);int S_SetupId=FileReadInteger(file),S_SetupIndex=FileReadInteger(file),S_SetupHl=FileReadInteger(file);uint S_SetupSeed=(uint)FileReadInteger(file);Bot1ProfileAdjustments S_Adjustments;S_Adjustments.randomization=FileReadDouble(file);S_Adjustments.price_delta=FileReadDouble(file);S_Adjustments.stop_delta=FileReadDouble(file);S_Adjustments.target_delta=FileReadDouble(file);S_Adjustments.trail_delta=FileReadDouble(file);BrokerFunds=FileReadDouble(file);BrokerFree=FileReadDouble(file);BrokerRequired=FileReadDouble(file);BrokerCalcOk=FileReadInteger(file);BrokerError=FileReadInteger(file);
       LoopSettings.buy_enabled=(uchar)LoopData[0];
       LoopSettings.sell_enabled=(uchar)LoopData[1];
       LoopSettings.volume_enabled=(uchar)LoopData[2];
@@ -831,7 +838,7 @@ int OnStart()
       ZeroMemory(S_Context);S_Context.order_comment="cũ"+IntegerToString(S_SetupId);S_Context.converted_value=-987.5;
       string currencies[]={"USD","EUR","JPY","CHF","VND"};S_FXCurrency=currencies[(S_SetupId/5+S_SetupIndex)%5];S_FXAccountReads=0;S_FXPriceReads=0;
       S_CombinedHash=(ulong)0xcbf29ce484222325;S_FXServiceHash=(ulong)0xcbf29ce484222325;S_FXPriceHash=(ulong)0xcbf29ce484222325;
-      
+
 S_Inputs.native_62268=1;S_Inputs.omit_real_sl_tp=(uchar)(S_SetupId%2);S_Inputs.virtual_stops=(uchar)(S_SetupId%2);      PanelMode=(int)S_Inputs.native_6a748;PanelTradeRisk=S_Inputs.native_6a750;PanelBalanceStep=(int)S_Inputs.native_6a768;SignedCast(casts,PanelBalanceStep);DoubleCast(casts,PanelTradeRisk);ResetLastError();
       RecordFinal=false;EndErrorOverride=-1;CallerIndex=(uint)S_SetupIndex;Decision=Bot1SetupAndEvaluate((uint)S_SetupIndex,(S_SetupHl!=0),S_Adjustments,S_Inputs,S_ContextInputs,S_Profile,S_Context,S_Preparation,Execution,Settings,State,InterestSettings,InterestState,CpiSettings,CpiState,Events,Cached,History,History,History,Selection,Friday,FridayClosed,SpreadSettings,CurrentSpread,Queue,Restore,LevelSettings,CurrentIndex,BarTimes,CachedUpper,CachedLower,LoopSettings,LoopState,VolumeSettings,VolumeState,false,VolumePeak,VolumeTime,VolumeLastCheck,VolumeLastDeal,VolumeSuffix,Volumes,PanelShow,PanelTester,PanelMode,PanelTradeRisk,PanelBalanceStep,DaySwitch,ChangePercent,PreviousBalance,Prefix,PrefixState,Display);int final_error=SourceError();FileClose(TapeFile);
       int part=FileOpen(name,FILE_READ|FILE_BIN);if(part==INVALID_HANDLE) return 6;
