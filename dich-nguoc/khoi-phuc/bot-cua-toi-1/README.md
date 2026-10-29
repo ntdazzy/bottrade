@@ -1,3 +1,17 @@
+Đã nối kiểm nến H1 trước hai đường xử lý tới bảng/số dư và trả về:
+`Bot1HourlyTickFlow.mqh`, lượt `b1-hourly-tick-flow-20261030-r1`
+khớp **9/9 ca**, 10.791 lời gọi, 15 lần đọc H1, 29 lượt đánh giá/
+trả về, gồm 5 lượt trực tiếp. Quyết định đổi nến dùng lần đọc đầu;
+giờ lưu dùng lần đọc thứ hai. Có ca lần hai trở về giờ cũ, tên mã
+đổi giữa hai lần đọc, mã rỗng/NULL và vị thế mua/bán. Giữ chung
+bộ nhớ từ `0x11ed7` tới `0x16da0`; so 60 yêu cầu gửi giả, 4 lần
+sửa và 1 lần đóng. Nguồn kiểm `b1-hourly-tick-flow-check-20261030-r1`
+và toàn bộ phần nguồn `b1-all-headers-api-20261030-r2`: **0 lỗi,
+0 cảnh báo**. Dữ liệu đầu vào/phản hồi dịch vụ vẫn được cấp;
+còn phần trước `0x11ed7`, ghép khởi động, các nhánh lỗi chưa kiểm,
+ảnh bảng và hai EA hoàn chỉnh.
+[Kết quả tại máy](bang-chung/kiem-quan-ly-vi-the/b1-hourly-tick-flow-20261030-r1/comparison.json).
+
 Đã nối cả đường vòng chiến lược và đường đánh giá trực tiếp tới
 bảng/số dư và trả về: `Bot1TickTradeFlow.mqh`, lượt
 `b1-tick-trade-flow-20261030-r3` khớp **9/9 ca**, 11.248 lời gọi,
