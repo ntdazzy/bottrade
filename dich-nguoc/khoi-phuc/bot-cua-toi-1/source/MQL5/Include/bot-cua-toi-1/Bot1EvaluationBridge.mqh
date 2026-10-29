@@ -73,6 +73,7 @@ void Bot1ProjectEvaluationControls(const bool use_hl,const Bot1ProfileRuntimeSta
    volume_state.balance_step=p.native_62550;
    volume_state.strategy_loss=context.converted_value;
    prefix.management_timeframe=p.native_6248c;
+   prefix.tick_management=p.native_62490;
    prefix.management.anchor_limit=p.native_623e8;
    prefix.management.use_anchor=p.native_62410;
    prefix.management.high_low_eligible=(uchar)use_hl;
@@ -134,7 +135,7 @@ Bot1EntryLevelDecision Bot1SetupAndEvaluate(const uint index,const bool use_hl,
                                             const Bot1ReleaseFilterSettings &cpi_settings,Bot1ReleaseFilterState &cpi,
                                             Bot1NewsEvents &events,MqlDateTime &cached_calendar,
                                             const long &nfp_history[],const long &interest_history[],const long &cpi_history[],
-                                            Bot1NewsSelection &selection,const Bot1FridaySettings &friday,uchar &friday_closed,
+                                            Bot1NewsSelection &selection,Bot1FridaySettings &friday,uchar &friday_closed,
                                             Bot1SpreadSettings &spread_settings,double &spread,
                                             Bot1PendingQueue &queue,Bot1PendingRestoreSettings &restore,
                                             Bot1LevelCacheSettings &level_settings,
@@ -145,7 +146,7 @@ Bot1EntryLevelDecision Bot1SetupAndEvaluate(const uint index,const bool use_hl,
                                             long &last_check,long &last_deal_time,const string &suffix,double &volumes[],
                                             const uchar &panel_show,const uchar &panel_tester,const int &panel_mode,
                                             const double &panel_trade_risk,const int &panel_balance_step,
-                                            const uchar &day_switch_filter,const double &balance_change_percent,
+                                            const uchar &day_switch_filter,double &balance_change_percent,
                                             double &previous_balance,Bot1EvaluationPrefixSettings &prefix,
                                             Bot1EvaluationPrefixState &state,Bot1DisplayState &display)
 {
@@ -155,6 +156,8 @@ Bot1EntryLevelDecision Bot1SetupAndEvaluate(const uint index,const bool use_hl,
    Bot1ProjectEvaluationControls(use_hl,profile_state,context_state,preparation,spread_settings,
                                  volume_settings,volume_state,prefix);
    cached_calendar=preparation.calendar;
+   friday.hour=preparation.native_62414;
+   balance_change_percent=preparation.native_62528;
    spread=preparation.spread;
    current_index=preparation.strategy_index;
    const Bot1EntryLevelDecision result=Bot1EvaluateWithDisplay(nfp_settings,nfp,interest_settings,interest,cpi_settings,cpi,events,
@@ -170,6 +173,9 @@ Bot1EntryLevelDecision Bot1SetupAndEvaluate(const uint index,const bool use_hl,
    preparation.stop_distance=restore.sl_distance;
    preparation.target_distance=restore.tp_distance;
    preparation.calendar=cached_calendar;
+   preparation.native_62414=friday.hour;
+   preparation.native_62490=prefix.tick_management;
+   preparation.native_62528=balance_change_percent;
    preparation.spread=spread;
    preparation.strategy_index=current_index;
    preparation.expiration=(long)restore.expiration_base;

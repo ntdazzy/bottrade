@@ -1,3 +1,15 @@
+Đã nối thân thật của phần nạp chiến lược, chuẩn bị và đánh giá giao
+dịch trên cùng bộ nhớ: `b1-setup-evaluation-20261029-r9` khớp
+**24/24 ca**, đủ 8 chỉ số chiến lược; 41 lần sửa vị thế qua lệnh giả,
+16 lần dọn bảng và 23 lần cập nhật kết quả lịch sử. Trả về nơi gọi
+giữ đúng ngăn xếp và 15 thanh ghi. Đã sửa ba giá trị bị bỏ sót khi
+nối: giờ cuối tuần `0x62414`, cờ quản lý theo giá `0x62490` và ngưỡng
+đổi số dư `0x62528`. 112 tệp `.mqh` biên dịch 0 lỗi, 0 cảnh báo.
+Mỗi ca vẫn chỉ chạy một chiến lược; còn kiểm thêm việc phát sinh
+lệnh mới, ghép vòng nhiều chiến lược, lịch sử dùng chung và toàn EA.
+Hai byte quyền dùng giữ nguyên.
+[Kết quả tại máy](bang-chung/kiem-quan-ly-vi-the/b1-setup-evaluation-20261029-r9/comparison.json).
+
 Đã nối chọn mã giá → 8 cổng chiến lược → bảng và số dư bằng
 `Bot1ConfiguredTickFlow.mqh`, dùng chung các mảng và trạng thái.
 Lượt `b1-configured-tail-20261029-r8` khớp **375/375 ca**, gồm đủ
@@ -12,8 +24,10 @@ lược và các bản sao chuẩn bị còn cũ. 112 tệp `.mqh` biên dịch
 
 Đã kiểm lại thân đánh giá với hai byte trạng thái gốc giữ nguyên:
 **57/57 ca khớp**, 13.606 lời gọi. Bộ kiểm chặn ghi đè cờ và mọi
-đường vào hàm quyền dùng; biên dịch 0 lỗi, 0 cảnh báo. Chưa ghép
-với vòng chuẩn bị/lịch sử hoặc khôi phục cơ chế xác thực.
+đường vào hàm quyền dùng; biên dịch 0 lỗi, 0 cảnh báo. Đã kiểm thêm
+đoạn trả về thật trong `b1-evaluation-return-20261029-r1`: 57/57 ca,
+mỗi ca đủ 8 lần giải phóng chuỗi tạm và khôi phục 15 thanh ghi.
+Phần ghép chuẩn bị mới nằm ở đầu trang; cơ chế xác thực vẫn chưa đủ.
 [Bằng chứng](../danh-gia-doc-lap/observed-evaluation-bot1-20261029-r1/README.md).
 
 Đã chạy thêm thân lịch sử và sắp xếp thật trong vòng chiến lược:
