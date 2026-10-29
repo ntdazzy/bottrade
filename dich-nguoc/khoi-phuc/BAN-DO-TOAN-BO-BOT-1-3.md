@@ -4,6 +4,13 @@ Trạng thái: **đang phân tích, chưa xác nhận đã hiểu toàn bộ EX5
 Quy tắc hiện hành nằm ở [AGENTS.md](../../AGENTS.md). Mọi phần chưa rõ
 phải được phân tích tiếp trước khi viết luật tương ứng.
 
+Cập nhật P11/P29 bot 3: phần đánh giá đã chạy tới trả về thật
+`0x2291f`, khớp 57/57 ca trong `b3-observed-return-20261030-r1`.
+Giữ trạng thái gốc `0x744b0=1`, không chạy phần quyền dùng; mỗi ca
+đủ 8 lần dọn chuỗi, 15 thanh ghi và khung gọi được khôi phục.
+Chưa nối chuẩn bị/vòng chiến lược hoặc toàn EA.
+[Nguồn và giới hạn](bot-cua-toi-3/README.md).
+
 Cập nhật P04/P11/P24/P29 hiện hành: bot 1 đã nối chọn mã và dọn
 bảng vào toàn đoạn kinh doanh đang kiểm `0x11f3f..0x16da0`, khớp
 **13/13 ca** trong `b1-configured-real-trading-20261029-r6`. Giữ cùng

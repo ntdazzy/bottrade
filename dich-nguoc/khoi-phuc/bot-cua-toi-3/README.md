@@ -1,3 +1,14 @@
+Đã kiểm phần đánh giá đến đoạn trả về thật:
+`b3-observed-return-20261030-r1` khớp **57/57 ca**, 11.519 lời gọi,
+93 yêu cầu gửi giả, 36 lần sửa và 11 lần đóng. Mỗi ca chạy đủ 8
+lần giải phóng chuỗi tạm, khôi phục 15 thanh ghi và ngăn xếp đúng.
+Giữ byte `0x744b0=1` từ bản chụp; chặn mọi ghi đè riêng lẻ và bốn
+điểm vào quyền dùng. Nguồn kiểm biên dịch **0 lỗi, 0 cảnh báo**.
+Còn nối chuẩn bị/vòng chiến lược, khởi động và so hai EA đầy đủ.
+[Kết quả tại máy](bang-chung/kiem-quan-ly-vi-the/b3-observed-return-20261030-r1/comparison.json).
+Bản ghép vòng trước đó chỉ biên dịch, chưa đủ bộ ghi thao tác;
+đã giữ riêng trong bằng chứng, không dùng làm kết quả đối chiếu.
+
 Đã kiểm trực tiếp byte `0x744b0` trong bản chụp gốc
 `captures/luot-20261023-r1`: giá trị **1**, nền `0x17156250000`.
 Tệp dữ liệu `00000171562a7000-program-data.bin` khớp SHA-256
