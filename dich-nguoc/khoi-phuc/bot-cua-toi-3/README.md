@@ -1,3 +1,15 @@
+Đã ghép vòng 9 chiến lược với thân chuẩn bị, đánh giá và lịch sử
+thật: `b3-real-trading-loop-20261030-r2` khớp **14/14 ca**,
+72.514 lời gọi, 53 lượt đánh giá/trả về, 44 lượt lịch sử, 26 lượt
+sắp xếp và 261 phép cộng lịch sử bằng CPU. Có 344 lần gửi giả,
+12 lần sửa và 4 lần đóng; cả trường hợp chỉ quản lý lệnh còn mở.
+Giữ bộ nhớ và bộ lưu lịch sử xuyên các chiến lược; đã kiểm dùng
+lại/tạo lại bộ lưu, bốn kiểu thứ tự mảng và lỗi chọn lịch sử.
+Nguồn kiểm `b3-real-trading-loop-check-20261030-r2`: **0 lỗi, 0 cảnh báo**.
+Phạm vi gốc `0x1a68e..0x1f501`; còn phần đầu/cuối điều phối,
+khởi động, đầy đủ nhánh lỗi, ảnh bảng và phép so hai EA hoàn chỉnh.
+[Kết quả tại máy](bang-chung/kiem-quan-ly-vi-the/b3-real-trading-loop-20261030-r2/comparison.json).
+
 Đã nối nạp chiến lược → chuẩn bị → đánh giá thật trên cùng bộ nhớ:
 `b3-setup-evaluation-20261030-r5` khớp **28/28 ca**, đủ 9 chiến lược,
 cờ dời dừng theo đỉnh/đáy bật/tắt và các ca tạo biến thiên thông số.

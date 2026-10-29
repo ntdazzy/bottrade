@@ -4,7 +4,14 @@ Trạng thái: **đang phân tích, chưa xác nhận đã hiểu toàn bộ EX5
 Quy tắc hiện hành nằm ở [AGENTS.md](../../AGENTS.md). Mọi phần chưa rõ
 phải được phân tích tiếp trước khi viết luật tương ứng.
 
-Cập nhật P04/P06/P11/P25 bot 3: đã nối nạp chiến lược, chuẩn bị
+Cập nhật P04/P11/P24 bot 3: vòng `0x1a68e..0x1f501` đã chạy
+thân chuẩn bị/đánh giá/lịch sử/sắp xếp thật, khớp **14/14 ca** ở
+`b3-real-trading-loop-20261030-r2`. 53 lượt đánh giá, 44 lượt lịch
+sử; giữ cùng trạng thái giữa các chiến lược, kể cả chỉ còn lệnh mở.
+Còn phần đầu/cuối điều phối, khởi động và phép so hai EA đầy đủ.
+[Nguồn, phạm vi và bằng chứng](bot-cua-toi-3/README.md).
+
+Cập nhật P04/P06/P11/P25 trước đó của bot 3: đã nối nạp chiến lược, chuẩn bị
 và đánh giá thật trong cùng bộ nhớ, khớp 28/28 ca ở
 `b3-setup-evaluation-20261030-r5`. Sửa ba giá trị truyền thiếu
 và nhánh dừng lỗ theo `UseHL_TrailingSL` ở chiến lược chỉ số 2/3.
