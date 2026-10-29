@@ -1,3 +1,21 @@
+Đã nối chọn mã giá → dọn bảng dừng/chốt lời ảo → vòng chiến lược
+→ lịch sử/bảng/số dư → trả về: `b3-configured-real-trading-20261030-r2`
+khớp **22/22 ca**, 37.596 lời gọi, 24 lượt đánh giá và 162 lần gửi giả.
+Dùng `Bot3ConfiguredTickFlow.mqh`, giữ cùng bộ nhớ từ `0x19550`
+đến `0x1fb77`. Có 11 mẫu mã cố định, cờ dọn bảng bật/tắt, bảng chứa
+vé còn mở/đã đóng và các vị thế mua/bán; các mã phụ được thử khi
+tắt chiến lược.
+
+Đã phát hiện thêm chuỗi mã nội bộ tại `0x6d200`: bản gốc tìm chuỗi
+này sau `xau`, trước `XAG`. Nguồn giữ đúng bước này và mã lỗi khi
+chuỗi rỗng hoặc NULL; chưa gán tên cài đặt người dùng cho trường
+nội bộ chưa rõ nguồn này. Có ca `EURUSD` được nhận nhờ chuỗi `EUR`.
+Nguồn kiểm `b3-configured-real-trading-check-20261030-r2` và bộ ghép
+118 tệp `.mqh` đều **0 lỗi, 0 cảnh báo**. Còn phần đầu trước
+`0x19550`, nhánh đánh giá trực tiếp khi mã không được nhận diện,
+nối khởi động và phép so hai EA đầy đủ.
+[Kết quả tại máy](bang-chung/kiem-quan-ly-vi-the/b3-configured-real-trading-20261030-r2/comparison.json).
+
 Đã nối vòng thật tới bảng và số dư cuối lượt, trả về tại `0x1fb77`:
 `b3-real-trading-tail-20261030-r2` khớp **9/9 ca**, 32.659 lời gọi,
 24 lượt đánh giá, 162 lần gửi giả, 6 lần sửa và 2 lần đóng.

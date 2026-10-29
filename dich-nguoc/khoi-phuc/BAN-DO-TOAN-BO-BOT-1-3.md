@@ -4,7 +4,14 @@ Trạng thái: **đang phân tích, chưa xác nhận đã hiểu toàn bộ EX5
 Quy tắc hiện hành nằm ở [AGENTS.md](../../AGENTS.md). Mọi phần chưa rõ
 phải được phân tích tiếp trước khi viết luật tương ứng.
 
-Cập nhật P04/P11/P24/P29 bot 3: nối vòng thật qua phần cuối bảng/
+Cập nhật luồng bot 3: nối chọn mã/dọn bảng ảo vào vòng thật và
+phần cuối, khớp **22/22 ca** ở `b3-configured-real-trading-20261030-r2`.
+Đã giữ cả chuỗi bổ sung nội bộ `0x6d200` và mã lỗi khi chuỗi rỗng/
+NULL; nguồn cài đặt của chuỗi này còn chưa xác định. Phạm vi gốc
+`0x19550..0x1fb77`; còn nhánh đánh giá trực tiếp, phần trước đó,
+ghép khởi động và toàn EA. [Nguồn/cách kiểm](bot-cua-toi-3/README.md).
+
+Cập nhật P04/P11/P24/P29 trước đó của bot 3: nối vòng thật qua phần cuối bảng/
 số dư đến trả về `0x1fb77`, khớp **9/9 ca** trong
 `b3-real-trading-tail-20261030-r2`. Nguồn `Bot3DispatchTail.mqh`
 khớp thứ tự hai thân bảng, 9 hàng, nến M5 và bộ đếm số dư.
