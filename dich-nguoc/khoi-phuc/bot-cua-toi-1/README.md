@@ -1,3 +1,15 @@
+Đã nối chọn mã giá và dọn bảng vào luồng thật qua chiến lược,
+lịch sử, bảng cuối và trả về: `b1-configured-real-trading-20261029-r6`
+khớp **13/13 ca**, 13.681 lời gọi, 23 lượt đánh giá và 48 yêu cầu
+gửi giả. Có ba hàng dừng ảo chứa vé còn mở/đã đóng, cờ dọn bật/tắt,
+mã `XAUUSD`, `GOLD.a`, `xag`, `gc`; các mã phụ được kiểm khi tắt
+chiến lược. Dùng `Bot1RunConfiguredTickFlow` hiện hành, giữ cùng
+bộ nhớ từ `0x11f3f` đến trả về `0x16da0`. Không sửa luật giao dịch.
+Nguồn kiểm `b1-configured-real-trading-check-20261029-r6` biên dịch
+**0 lỗi, 0 cảnh báo**. Còn phần trước `0x11f3f`, đường đánh giá trực
+tiếp của mã khác, khởi động và hai EA hoàn chỉnh.
+[Kết quả tại máy](bang-chung/kiem-quan-ly-vi-the/b1-configured-real-trading-20261029-r6/comparison.json).
+
 Đã chạy nguyên hai thân bảng ở cuối vòng thật:
 `b1-real-trading-panels-20261029-r2` khớp **10/10 ca**, 23 lượt
 đánh giá/lịch sử, 10 lượt bảng mở và 8 lượt bảng lịch sử cuối vòng.

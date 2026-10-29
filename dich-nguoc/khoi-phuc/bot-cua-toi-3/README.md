@@ -1,3 +1,10 @@
+Đã kiểm trực tiếp byte `0x744b0` trong bản chụp gốc
+`captures/luot-20261023-r1`: giá trị **1**, nền `0x17156250000`.
+Tệp dữ liệu `00000171562a7000-program-data.bin` khớp SHA-256
+`1d8c5ee1af972615461e71ede70b519d30bd876561cf96169606e4c9aeaab073`.
+Phép ghép tiếp theo phải giữ nguyên trạng thái quan sát này; chưa
+xem đây là bằng chứng đã khôi phục đầy đủ cơ chế quyền dùng.
+
 Đã nối lịch tin tới trả về, chạy cả các thân lịch/tìm điểm vào/bảng:
 **56/56 ca khớp**, 85.375 lời gọi; 284 trường, 2.800 ô bảng và 900 ô
 lịch. Nguồn kiểm và bộ ghép 116 tệp `.mqh` biên dịch 0 lỗi, 0 cảnh báo.
