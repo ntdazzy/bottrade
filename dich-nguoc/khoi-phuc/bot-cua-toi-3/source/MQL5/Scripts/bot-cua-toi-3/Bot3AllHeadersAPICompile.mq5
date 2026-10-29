@@ -107,6 +107,7 @@
 #include "../../Include/bot-cua-toi-3/Bot3DispatchTail.mqh"
 #include "../../Include/bot-cua-toi-3/Bot3ConfiguredTickFlow.mqh"
 #include "../../Include/bot-cua-toi-3/Bot3TickTradeFlow.mqh"
+#include "../../Include/bot-cua-toi-3/Bot3HourlyTickFlow.mqh"
 #include "../../Include/bot-cua-toi-3/Bot3EvaluationBridge.mqh"
 #include "../../Include/bot-cua-toi-3/Bot3InitializationGate.mqh"
 #include "../../Include/bot-cua-toi-3/Bot3StartupSelectionContext.mqh"

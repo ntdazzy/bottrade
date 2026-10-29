@@ -1,3 +1,15 @@
+Đã nối bước kiểm nến H1 trước chọn mã vào cả hai đường xử lý:
+`b3-hourly-tick-flow-20261030-r3` khớp **7/7 ca**, 36.287 lời gọi,
+30 lượt đánh giá và 186 lần gửi giả. Giữ đúng giá trị nến cũ và
+lần đọc đầu để quyết định có cập nhật thống kê; khi nến đổi, giá
+trị lưu lấy từ lần đọc thứ hai. Có ca hai lần đọc khác nhau và
+đổi mã đang xử lý giữa hai lần đọc; bước chọn mã vẫn chạy sau đó.
+`Bot3HourlyTickFlow.mqh` nối nguyên đoạn `0x194ef..0x1fb77`.
+Nguồn kiểm và bộ ghép toàn tệp `.mqh` biên dịch **0 lỗi, 0 cảnh báo**.
+Còn phần trước `0x194ef`, ghép trạng thái khởi động, đủ nhánh lỗi,
+ảnh bảng và phép so hai EA hoàn chỉnh.
+[Kết quả tại máy](bang-chung/kiem-quan-ly-vi-the/b3-hourly-tick-flow-20261030-r3/comparison.json).
+
 Đã nối cả hai đường chọn mã: vòng chiến lược và đánh giá trực tiếp,
 cùng đi tới bảng/số dư và trả về. `b3-tick-trade-flow-20261030-r4`
 khớp **10/10 ca**, 30.305 lời gọi; 25 lượt đánh giá gồm 7 lượt trực

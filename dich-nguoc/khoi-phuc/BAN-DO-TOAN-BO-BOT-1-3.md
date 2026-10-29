@@ -4,7 +4,14 @@ Trạng thái: **đang phân tích, chưa xác nhận đã hiểu toàn bộ EX5
 Quy tắc hiện hành nằm ở [AGENTS.md](../../AGENTS.md). Mọi phần chưa rõ
 phải được phân tích tiếp trước khi viết luật tương ứng.
 
-Cập nhật luồng bot 3: `Bot3TickTradeFlow.mqh` nối cả đường vòng
+Cập nhật P07/luồng bot 3: nối kiểm nến H1 từ `0x194ef` qua cả
+hai đường xử lý đến trả về, khớp **7/7 ca** trong
+`b3-hourly-tick-flow-20261030-r3`. Đã so lần đọc đầu/thứ hai và
+việc đổi mã trong lời gọi; giữ kết quả kiểm giờ xuyên vòng chiến
+lược. Còn phần trước, ghép khởi động và toàn EA.
+[Nguồn, bằng chứng, giới hạn](bot-cua-toi-3/README.md).
+
+Cập nhật luồng bot 3 trước đó: `Bot3TickTradeFlow.mqh` nối cả đường vòng
 chiến lược và đường đánh giá trực tiếp từ `0x19550` tới trả về,
 khớp **10/10 ca** trong `b3-tick-trade-flow-20261030-r4`, gồm
 7 lượt trực tiếp. Trạng thái ban đầu vẫn được cấp; còn phần trước,
