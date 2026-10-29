@@ -1,3 +1,20 @@
+Đã nối chặn lỗ ngày với H1, hai đường xử lý và trả về:
+`Bot3DailyTickFlow.mqh`, lượt `b3-daily-tick-flow-20261030-r4`
+khớp **13/13 ca**, 43.774 lời gọi; 6 ca bị chặn thoát thật mà
+không chạy tiếp H1/bảng cuối. Các ca tiếp tục có 38 lượt đánh
+giá/trả về. Có 4 lần chạy phần đóng/xóa do vượt ngưỡng, 248
+lượt gửi giả và 2 lượt đóng. So ngày mới, cờ chặn sẵn, ngưỡng
+bằng/vượt, lịch sử và lỗi chọn lịch sử. Giữ cùng bộ nhớ từ
+`0x19084` đến `0x1fb77`; đoạn đóng/xóa chèn thẳng
+`0x1938c..0x19a1c` chạy nguyên mã, không thay bằng hàm ghi nhận.
+Nguồn kiểm `b3-daily-tick-flow-check-20261030-r2` và toàn bộ phần
+nguồn `b3-all-headers-api-20261030-r6`: **0 lỗi, 0 cảnh báo**.
+Trạng thái/khung gọi và phản hồi dịch vụ vẫn được cấp; còn phần
+đầu vốn/giờ/quyền dùng, khởi động, đủ nhánh lỗi, ảnh bảng và hai
+EA hoàn chỉnh. Bản nháp chỉ kiểm biên dịch được giữ riêng trong
+`tested-sources`; kết quả chấp nhận là phép so mã gốc/MQL5 r4.
+[Kết quả tại máy](bang-chung/kiem-quan-ly-vi-the/b3-daily-tick-flow-20261030-r4/comparison.json).
+
 Đã nối bước kiểm nến H1 trước chọn mã vào cả hai đường xử lý:
 `b3-hourly-tick-flow-20261030-r3` khớp **7/7 ca**, 36.287 lời gọi,
 30 lượt đánh giá và 186 lần gửi giả. Giữ đúng giá trị nến cũ và

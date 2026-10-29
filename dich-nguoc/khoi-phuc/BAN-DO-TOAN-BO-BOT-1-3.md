@@ -4,6 +4,13 @@ Trạng thái: **đang phân tích, chưa xác nhận đã hiểu toàn bộ EX5
 Quy tắc hiện hành nằm ở [AGENTS.md](../../AGENTS.md). Mọi phần chưa rõ
 phải được phân tích tiếp trước khi viết luật tương ứng.
 
+Cập nhật luồng bot 3: nối chặn lỗ ngày từ `0x19084` qua H1/hai
+đường xử lý tới trả về `0x1fb77`, khớp **13/13 ca** ở
+`b3-daily-tick-flow-20261030-r4`. Có 6 ca thoát sớm đúng chỗ;
+phần đóng/xóa chèn thẳng trong điều phối chạy nguyên mã gốc.
+Còn phần đầu vốn/giờ/quyền dùng, khởi động và toàn EA.
+[Nguồn, bằng chứng, giới hạn](bot-cua-toi-3/README.md).
+
 Cập nhật luồng bot 1: nối chặn lỗ ngày từ `0x11bd6` qua H1/hai
 đường xử lý đến trả về `0x16da0`, khớp **13/13 ca** ở
 `b1-daily-tick-flow-20261030-r2`. Có 6 ca thoát sớm đúng chỗ và
