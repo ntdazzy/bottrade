@@ -4,7 +4,13 @@ Trạng thái: **đang phân tích, chưa xác nhận đã hiểu toàn bộ EX5
 Quy tắc hiện hành nằm ở [AGENTS.md](../../AGENTS.md). Mọi phần chưa rõ
 phải được phân tích tiếp trước khi viết luật tương ứng.
 
-Cập nhật P04/P11/P24/P29: bot 1 đã nối vòng thật qua phần cuối
+Cập nhật P04/P11/P24/P29 mới: bot 1 đã chạy nguyên hai thân bảng
+ở cuối vòng và trả về, khớp **10/10 ca** trong
+`b1-real-trading-panels-20261029-r2`. Có 23 lượt đánh giá/lịch sử,
+10 lượt bảng mở và 8 lượt bảng lịch sử cuối vòng; chưa gồm chọn
+mã/dọn bảng phía trước, ảnh bảng và toàn EA. [Phạm vi](bot-cua-toi-1/README.md).
+
+Cập nhật P04/P11/P24/P29 trước đó: bot 1 đã nối vòng thật qua phần cuối
 cập nhật bảng/số dư đến trả về `0x16da0`, khớp 8/8 ca trong
 `b1-real-trading-tail-20261029-r5`. Có 21 lượt đánh giá/lịch sử,
 42 yêu cầu gửi giả; giữ chung bộ nhớ và kiểm khôi phục khung gọi.

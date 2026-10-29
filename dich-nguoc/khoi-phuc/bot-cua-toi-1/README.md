@@ -1,3 +1,14 @@
+Đã chạy nguyên hai thân bảng ở cuối vòng thật:
+`b1-real-trading-panels-20261029-r2` khớp **10/10 ca**, 23 lượt
+đánh giá/lịch sử, 10 lượt bảng mở và 8 lượt bảng lịch sử cuối vòng.
+So 12.928 lời gọi, 48 yêu cầu gửi giả; có vị thế mua/bán đang mở,
+4 lần sửa và 1 lần đóng. Cả hai phía giữ dữ liệu xuyên suốt rồi
+quay về đúng khung gọi; bảng cuối không còn dùng bộ ghi thay thân.
+Nguồn kiểm `b1-real-trading-panels-check-20261029-r1`: **0 lỗi, 0 cảnh báo**.
+Chưa gồm phần đầu chọn mã/dọn bảng, ảnh bảng thực tế, khởi động,
+mọi nhánh lỗi và phép so hai EA hoàn chỉnh.
+[Kết quả tại máy](bang-chung/kiem-quan-ly-vi-the/b1-real-trading-panels-20261029-r2/comparison.json).
+
 Đã nối tiếp vòng thật tới phần cuối cập nhật bảng/số dư và trả về:
 `b1-real-trading-tail-20261029-r5` khớp **8/8 ca**, 21 lượt đánh giá,
 21 lượt lịch sử, 42 yêu cầu gửi giả và 10.533 lời gọi dịch vụ.
