@@ -1,5 +1,20 @@
 # bot-cua-toi-2
 
+Đã phục hồi phần gửi lệnh và tạo thông báo: **1.313/1.313 ca khớp**
+trong `b2-trade-send-20261029-r21`, gồm 112 ca giữ mã lỗi có sẵn.
+So nội dung yêu cầu/kết quả, chuỗi, đối số và thứ tự 12.806 lời gọi.
+Sáu tệp `.mqh` ghép biên dịch **0 lỗi, 0 cảnh báo**. Phản hồi gửi
+lệnh được cấp trong bộ kiểm; chưa gửi lên tài khoản hoặc ghép toàn EA.
+
+| Phần | Bằng chứng gốc → nguồn | Cách kiểm và còn thiếu |
+|---|---|---|
+| Gửi lệnh/thông báo | `0x950`, `0x23930`, `0x24310`, `0x263d0`, `0x266d0` → `Bot2TradeSend.mqh`, `Bot2TradeMessages.mqh` | `kiem-gui-lenh-bot-2.py`: nguyên thân gốc và giải phóng chuỗi; so với MQL5. Chưa tạo lỗi cấp phát hoặc lỗi dịch vụ làm đổi mã lỗi; chưa ghép chuỗi đặt/sửa/hủy/đóng của toàn bot. |
+
+[Kết quả tại máy](bang-chung/kiem-gui-lenh/b2-trade-send-20261029-r21/comparison.json).
+Nguồn kiểm: `b2-trade-send-check-20261029-r6`; bộ ghép:
+`b2-all-headers-api-20261029-r7`. Lặp bằng tên lượt mới:
+`prepare RUN`, `mql5 RUN --build BUILD`, `original RUN`, `compare RUN`.
+
 Phần số học khối lượng đã khớp **768/768 ca**: 731 ca thường và
 37 ca trả `false` tương ứng lỗi chia của mã gốc. Chưa phải toàn
 hàm chạy thực tế: đổi tiền được cấp kết quả, tắt điều chỉnh sau

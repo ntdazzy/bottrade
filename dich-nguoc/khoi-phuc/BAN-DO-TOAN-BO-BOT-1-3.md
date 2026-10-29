@@ -4,6 +4,13 @@ Trạng thái: **đang phân tích, chưa xác nhận đã hiểu toàn bộ EX5
 Quy tắc hiện hành nằm ở [AGENTS.md](../../AGENTS.md). Mọi phần chưa rõ
 phải được phân tích tiếp trước khi viết luật tương ứng.
 
+Cập nhật P04/P11/P24: bot 1 đã so vòng `0x12424..0x16730` qua
+`Bot1StrategyDispatcher.mqh`, dùng thân chuẩn bị/đánh giá/lịch sử
+thật và giữ cùng trạng thái. Lượt `b1-real-trading-loop-20261029-r10`
+khớp 10/10 ca: 51 lần đánh giá, 43 lần lịch sử, 102 yêu cầu gửi giả.
+Chưa gồm chọn mã/dọn bảng phía trước, cập nhật bảng/số dư phía sau,
+mọi nhánh lỗi và toàn EA. [Nguồn, bằng chứng và giới hạn](bot-cua-toi-1/README.md).
+
 Giới hạn mới phát hiện ngày 28/10: phép cộng hai giá trị NaN trong
 Unicorn có thể khác CPU thật (đã đo 15/100 cặp). Bộ kiểm lịch sử mới
 đã dùng CPU thật cho ba phép cộng; phải rà các ca NaN trong bộ kiểm

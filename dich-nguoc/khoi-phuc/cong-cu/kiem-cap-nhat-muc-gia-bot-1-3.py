@@ -68,7 +68,7 @@ class Original(news.Original):
     def visit(self,m,address,size,user):
         rva=address-self.base
         if rva==self.limit['end']:
-            frame=0x5001f000+self.entry['frame_index'];actual=struct.unpack('<'+('I' if self.bot==1 else 'Q'),m.mem_read(frame,4 if self.bot==1 else 8))[0]
+            frame=m.reg_read(self.x.UC_X86_REG_RSP)+self.entry['frame_index'];actual=struct.unpack('<'+('I' if self.bot==1 else 'Q'),m.mem_read(frame,4 if self.bot==1 else 8))[0]
             require(actual==self.case['caller_index'],'ENTRY_CALLER_INDEX_AT_LIVE_GATE')
         if rva in [self.entry['end'],self.entry['same']]:self.entry_decision=2 if rva==self.entry['end'] else 1;self.done=True;m.emu_stop();return
         result=super().visit(m,address,size,user)

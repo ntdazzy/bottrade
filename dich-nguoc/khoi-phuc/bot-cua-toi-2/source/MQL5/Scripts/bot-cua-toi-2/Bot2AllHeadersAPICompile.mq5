@@ -3,4 +3,6 @@
 #include "../../Include/bot-cua-toi-2/Bot2CurrencyConversion.mqh"
 #include "../../Include/bot-cua-toi-2/Bot2VolumeValidation.mqh"
 #include "../../Include/bot-cua-toi-2/Bot2VolumeArithmetic.mqh"
+#include "../../Include/bot-cua-toi-2/Bot2TradeMessages.mqh"
+#include "../../Include/bot-cua-toi-2/Bot2TradeSend.mqh"
 void OnStart() { Print("Bot2AllHeadersAPICompile"); }

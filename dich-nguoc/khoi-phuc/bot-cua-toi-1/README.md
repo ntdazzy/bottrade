@@ -1,3 +1,16 @@
+Đã nối vòng nhiều chiến lược với thân chuẩn bị, đánh giá và lịch sử
+thật: `b1-real-trading-loop-20261029-r10` khớp **10/10 ca**, 51 lượt
+đánh giá/trả về, 43 lượt lịch sử và 102 yêu cầu gửi lệnh giả.
+Giữ cùng bộ nhớ giữa các chiến lược, so cả bộ lưu lịch sử dùng lại/
+tạo lại, bốn kiểu thứ tự mảng và lỗi chọn lịch sử. Bộ kiểm này dùng
+chung mẫu vào lệnh chờ; không thay thế các ca quản lý vị thế/lỗi gửi
+của phần riêng. Chạy đoạn gốc `0x12424..0x16730`; còn phần đầu chọn
+mã/dọn bảng, phần cuối cập nhật bảng/số dư, khởi động và toàn EA.
+Nguồn kiểm và 112 tệp `.mqh` đều biên dịch 0 lỗi, 0 cảnh báo.
+[Kết quả tại máy](bang-chung/kiem-quan-ly-vi-the/b1-real-trading-loop-20261029-r10/comparison.json).
+R10 chỉ sửa mô tả phạm vi; dùng lại kết quả MQL5 r9 sau kiểm mã
+nguồn, ca thử, bản dựng và tệp kết quả, rồi chạy lại mã gốc.
+
 Đã kiểm thêm tạo lệnh chờ mua/bán: `b1-setup-evaluation-20261029-r13`
 khớp **31/31 ca**, gồm 15 yêu cầu tạo lệnh chờ, 42 yêu cầu sửa vị thế
 và 8 yêu cầu đóng qua dịch vụ giả. Có ca gửi lỗi/gửi lại và bốn nhánh
