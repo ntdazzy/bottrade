@@ -4,6 +4,13 @@ Trạng thái: **đang phân tích, chưa xác nhận đã hiểu toàn bộ EX5
 Quy tắc hiện hành nằm ở [AGENTS.md](../../AGENTS.md). Mọi phần chưa rõ
 phải được phân tích tiếp trước khi viết luật tương ứng.
 
+Cập nhật phần giờ của bot 1/3: phục hồi hàm đọc phản hồi trang
+giờ chuẩn và tính độ lệch nguyên giờ, `0x17d20` / `0x20150`.
+Hai bản khớp **685/685 ca mỗi bot**, gồm lỗi đổi giờ ngay lần
+đầu/cả hai lần; đã giữ giờ khởi đầu bằng 0 như vùng nhớ gốc.
+Chưa ghép điều khiển tự chọn giờ vào luồng chính hoặc chạy mạng
+hộp thoại thật. [Bot 1](bot-cua-toi-1/README.md), [bot 3](bot-cua-toi-3/README.md).
+
 Cập nhật luồng bot 3: nối chặn lỗ ngày từ `0x19084` qua H1/hai
 đường xử lý tới trả về `0x1fb77`, khớp **13/13 ca** ở
 `b3-daily-tick-flow-20261030-r4`. Có 6 ca thoát sớm đúng chỗ;

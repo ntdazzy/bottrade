@@ -1,8 +1,9 @@
 """Read-only publication check for exact management sources and scoped evidence.
 From the workspace root: --manifest FILE --case-run BOT:RUN [--compile-only BOT:BUILD]
+Use --clock-run BOT:RUN for the broker-time-offset function comparisons.
 Default checks the staged index; --ref HEAD checks the committed tree.
 """
-import argparse,hashlib,json,re,subprocess
+import argparse,hashlib,importlib.util,json,re,subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];WORK=ROOT.parents[1]
 def require(ok,message):
@@ -23,7 +24,7 @@ def closure(path,base):
         pending.extend((current.parent/n).resolve() for n in re.findall(r'^\s*#include\s+"([^"]+)"',current.read_text(encoding='utf-8-sig'),re.M))
     return seen
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--manifest',type=Path,required=True);p.add_argument('--case-run',action='append',default=[]);p.add_argument('--compile-only',action='append',default=[]);p.add_argument('--ref',default='');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--manifest',type=Path,required=True);p.add_argument('--case-run',action='append',default=[]);p.add_argument('--clock-run',action='append',default=[]);p.add_argument('--compile-only',action='append',default=[]);p.add_argument('--ref',default='');a=p.parse_args()
     require(Path.cwd().resolve()==WORK.resolve(),'RUN_FROM_WORKSPACE_ROOT')
     count=0
     def exact(path,digest):
@@ -40,6 +41,23 @@ def main():
             for n,digest in run[key].items():exact(home/'source/MQL5'/n if key=='sources_sha256' else ROOT/n,digest)
         require(sha((folder/'original-results.bin').read_bytes())==run['result_sha256']==actual['result_sha256']==sha((folder/'mql5-results.bin').read_bytes()),'LOCAL_RESULTS_DIFFER')
         results.append(dict(bot=bot,run=name,cases=report['cases']))
+    clocks=[]
+    if a.clock_run:
+        spec=importlib.util.spec_from_file_location('clock_publication',ROOT/'cong-cu/kiem-gio-chuan-bot-1-3.py');clock=importlib.util.module_from_spec(spec);spec.loader.exec_module(clock)
+    for value in a.clock_run:
+        bot,name=pair(value);home=ROOT/f'bot-cua-toi-{bot}';folder=home/'bang-chung/kiem-gio-chuan'/name;identity=clock.identity(bot);rows=clock.cases();report=read(folder/'comparison.json');baseline=read(folder/'baseline.json')
+        require(all(baseline[k]==v for k,v in identity.items()) and (folder/'cases.bin').read_bytes()==clock.encode(rows),'CLOCK_BASELINE_CHANGED')
+        require(report['failed']==0 and report['matched']==report['cases']==len(rows)>0 and all(report[k]==v for k,v in clock.SCOPE.items()),'CLOCK_CASES_OR_SCOPE_CHANGED')
+        for key in ['sources_sha256','helpers_sha256']:
+            for n,digest in identity[key].items():exact(home/'source/MQL5'/n if key=='sources_sha256' else ROOT/n,digest)
+        for side in ['original','mql5']:
+            run=read(folder/(side+'-run.json'));require(all(run[k]==v for k,v in identity.items()) and all(run[k]==v for k,v in clock.SCOPE.items()),'CLOCK_RUN_CHANGED')
+            require(run['result_sha256']==clock.sha(folder/(side+'-results.bin')) and run['fixtures_sha256']==clock.sha(folder/'api-fixtures.bin'),'CLOCK_OUTPUT_CHANGED')
+        native,mql=[clock.results(folder/(side+'-results.bin'),len(rows)) for side in ['original','mql5']];require(native==mql,'CLOCK_RESULTS_DIFFER')
+        actual=read(folder/'mql5-run.json');receipt=home/'bang-chung/bien-dich'/actual['build']/'bien-nhan.json';build=read(receipt)
+        require(clock.sha(receipt)==actual['build_receipt_sha256'] and build['errors']==build['warnings']==0 and build['target']==f'Scripts/bot-cua-toi-{bot}/Bot{bot}BrokerTimeOffsetCheck.mq5','CLOCK_BUILD_CHANGED')
+        require(all(build['sources_sha256'][n]==v for n,v in identity['sources_sha256'].items()) and clock.sha(receipt.parent/Path(build['target']).with_suffix('.ex5').name)==build['binary_sha256'],'CLOCK_BUILD_BYTES_CHANGED')
+        clock.Native(bot,[]);clocks.append(dict(bot=bot,run=name,cases=len(rows)))
     for value in a.compile_only:
         bot,name=pair(value);home=ROOT/('bot-cua-toi-'+str(bot));receipt=home/'bang-chung/bien-dich'/name/'bien-nhan.json';build=read(receipt)
         require(type(build['errors']) is int and build['errors']==build['warnings']==0,'BUILD_NOT_CLEAN')
@@ -52,5 +70,5 @@ def main():
     wanted=set(a.manifest.read_text(encoding='utf-8').splitlines());args=['diff','--cached','--name-only','-z'] if not a.ref else ['diff-tree','--no-commit-id','--name-only','-r','-z',a.ref];actual=set(filter(None,git(*args).decode().split('\0')))
     require(actual==wanted,'PUBLISHED_PATHS_DIFFER')
     require(not any(Path(n).suffix.lower() in ['.ex5','.exe','.dll','.bin','.log','.png','.pyc'] for n in actual),'BINARY_OR_TEMP_STAGED')
-    print(json.dumps(dict(ref=a.ref or 'index',exact_file_hashes=count,files=len(actual),case_runs=results,compile_only=a.compile_only,unchanged_originals=2,whole_eas_complete=0)))
+    print(json.dumps(dict(ref=a.ref or 'index',exact_file_hashes=count,files=len(actual),case_runs=results,clock_runs=clocks,compile_only=a.compile_only,unchanged_originals=2,whole_eas_complete=0)))
 if __name__=='__main__':main()

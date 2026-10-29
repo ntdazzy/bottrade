@@ -1,3 +1,17 @@
+Đã phục hồi hàm lấy độ lệch giờ từ phản hồi trang giờ chuẩn:
+`Bot3BrokerTimeOffset.mqh`, nguyên thân `0x20150..0x20bb9`.
+Lượt `b3-broker-time-offset-20261030-r3` khớp **685/685 ca**,
+7.287 lời gọi: đủ cặp giờ trong ngày, phản hồi lỗi/sai định dạng,
+mốc cũ/mới, số nguyên tràn và hai lần đổi ngày giờ không ghi dữ liệu.
+Giờ ban đầu được đặt 0 đúng lệnh gốc `0x202c0`; tránh giữ giờ của
+lượt trước khi lần đổi đầu thất bại. So cả thông báo, đối số,
+mã lỗi, chuỗi tạm và trả về. Nguồn kiểm
+`b3-broker-time-offset-check-20261030-r3` và bộ ghép
+`b3-all-headers-api-20261030-r7`: **0 lỗi, 0 cảnh báo**.
+Phản hồi trang/giờ và vùng chuỗi tạm ban đầu được cấp; chưa chạy
+HTTP/hộp thoại thật, gây lỗi cấp phát hoặc ghép vào điều phối/EA.
+[Kết quả tại máy](bang-chung/kiem-gio-chuan/b3-broker-time-offset-20261030-r3/comparison.json).
+
 Đã nối chặn lỗ ngày với H1, hai đường xử lý và trả về:
 `Bot3DailyTickFlow.mqh`, lượt `b3-daily-tick-flow-20261030-r4`
 khớp **13/13 ca**, 43.774 lời gọi; 6 ca bị chặn thoát thật mà
