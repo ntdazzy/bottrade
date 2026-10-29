@@ -1,3 +1,18 @@
+Đã nối cả đường vòng chiến lược và đường đánh giá trực tiếp tới
+bảng/số dư và trả về: `Bot1TickTradeFlow.mqh`, lượt
+`b1-tick-trade-flow-20261030-r3` khớp **9/9 ca**, 11.248 lời gọi,
+22 lượt đánh giá/trả về, gồm 6 lượt trực tiếp. Có mã `EURUSD`,
+`XauUsd`, rỗng/NULL và vị thế mua/bán trùng mã; so 46 yêu cầu gửi
+giả, 4 lần sửa và 1 lần đóng. Giữ cùng bộ nhớ từ `0x11f3f` tới
+trả về `0x16da0`; nhánh trực tiếp gọi chỉ số 0, không chuẩn bị lại
+chiến lược, và kiểm đủ 8 lần dọn chuỗi/15 thanh ghi khi trả về.
+Nguồn kiểm `b1-tick-trade-flow-check-20261030-r1` và toàn bộ phần
+nguồn `b1-all-headers-api-20261030-r1`: **0 lỗi, 0 cảnh báo**.
+Trạng thái đầu vào và phản hồi dịch vụ vẫn được cấp; còn phần
+trước `0x11f3f`, nối khởi động, đủ nhánh lỗi, ảnh bảng và hai EA
+hoàn chỉnh. R3 sửa mô tả phạm vi bộ ca, không đổi nguồn MQL5.
+[Kết quả tại máy](bang-chung/kiem-quan-ly-vi-the/b1-tick-trade-flow-20261030-r3/comparison.json).
+
 Đã nối chọn mã giá và dọn bảng vào luồng thật qua chiến lược,
 lịch sử, bảng cuối và trả về: `b1-configured-real-trading-20261029-r6`
 khớp **13/13 ca**, 13.681 lời gọi, 23 lượt đánh giá và 48 yêu cầu

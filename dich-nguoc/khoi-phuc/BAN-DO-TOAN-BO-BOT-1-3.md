@@ -4,6 +4,13 @@ Trạng thái: **đang phân tích, chưa xác nhận đã hiểu toàn bộ EX5
 Quy tắc hiện hành nằm ở [AGENTS.md](../../AGENTS.md). Mọi phần chưa rõ
 phải được phân tích tiếp trước khi viết luật tương ứng.
 
+Cập nhật luồng bot 1: nối cả đường vòng chiến lược và đường
+đánh giá trực tiếp từ `0x11f3f` tới trả về `0x16da0`, khớp
+**9/9 ca** ở `b1-tick-trade-flow-20261030-r3`. Có 6 lượt trực tiếp,
+mã rỗng/NULL, vị thế mua/bán trùng mã; cùng trạng thái qua bảng
+và số dư cuối lượt. Còn phần trước, nối khởi động và toàn EA.
+[Nguồn, bằng chứng, giới hạn](bot-cua-toi-1/README.md).
+
 Cập nhật P07/luồng bot 3: nối kiểm nến H1 từ `0x194ef` qua cả
 hai đường xử lý đến trả về, khớp **7/7 ca** trong
 `b3-hourly-tick-flow-20261030-r3`. Đã so lần đọc đầu/thứ hai và

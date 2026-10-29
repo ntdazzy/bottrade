@@ -111,4 +111,5 @@
 #include "../../Include/bot-cua-toi-1/Bot1TickStrategyDispatch.mqh"
 #include "../../Include/bot-cua-toi-1/Bot1DispatchTail.mqh"
 #include "../../Include/bot-cua-toi-1/Bot1ConfiguredTickFlow.mqh"
+#include "../../Include/bot-cua-toi-1/Bot1TickTradeFlow.mqh"
 void OnStart() { Print("Bot1AllHeadersAPICompile"); }
