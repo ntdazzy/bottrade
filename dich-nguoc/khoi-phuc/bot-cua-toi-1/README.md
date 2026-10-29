@@ -1,8 +1,14 @@
-Đã thêm đuôi điều phối: cập nhật 8 hàng bảng, đọc lại nến M5 và
-làm mới số dư mỗi hai lượt. Lượt `b1-dispatch-tail-20261029-r3`
-khớp **106/106 ca**, 77 trường, 8.280 lời gọi; 111 tệp `.mqh`
-biên dịch 0 lỗi, 0 cảnh báo. Hai hàm bảng mở/đóng được ghi nhận
-trong phép kiểm này; còn nối toàn bộ điều phối và EA hoàn chỉnh.
+Đã nối chọn mã giá → 8 cổng chiến lược → bảng và số dư bằng
+`Bot1ConfiguredTickFlow.mqh`, dùng chung các mảng và trạng thái.
+Lượt `b1-configured-tail-20261029-r8` khớp **375/375 ca**, gồm đủ
+256 tổ hợp bật/tắt, 77 trường và 9.736 lời gọi dịch vụ; 1.024 lượt
+chiến lược được thay bằng bộ ghi có thay đổi dữ liệu đã định trước.
+Đã kiểm bảng nhận dữ liệu vừa đổi, cùng trường hợp không chạy chiến
+lược và các bản sao chuẩn bị còn cũ. 112 tệp `.mqh` biên dịch
+0 lỗi, 0 cảnh báo. Hai thân bảng mở/đóng vẫn dùng bộ ghi; dọn bảng
+ảo tắt trong lượt này. Còn ghép thân chuẩn bị/đánh giá/lịch sử thật,
+đường đánh giá riêng và toàn EA.
+[Kết quả tại máy](bang-chung/kiem-quan-ly-vi-the/b1-configured-tail-20261029-r8/comparison.json).
 
 Đã kiểm lại thân đánh giá với hai byte trạng thái gốc giữ nguyên:
 **57/57 ca khớp**, 13.606 lời gọi. Bộ kiểm chặn ghi đè cờ và mọi
@@ -18,8 +24,8 @@ Nguồn kiểm biên dịch 0 lỗi, 0 cảnh báo.
 [bộ chuẩn bị 88 ca](../danh-gia-doc-lap/real-setup-loop-bot1-20261029-r1/README.md).
 
 Phần chọn mã giá/dọn bảng nối với 8 cổng đã khớp **856/856 ca**,
-nhưng chưa ghép với các thân chạy thật nói trên. Còn đường đánh
-giá riêng, phần sau vòng và toàn EA.
+nhưng chưa ghép với các thân chạy thật nói trên. Phần sau vòng đã
+nối như đầu trang; còn đường đánh giá riêng và toàn EA.
 [Bằng chứng phần trước](../danh-gia-doc-lap/tick-dispatch-bot1-20261029-r1/README.md).
 
 Đã phục hồi phần chọn đường theo mã giá trước vòng chiến lược:

@@ -44,7 +44,11 @@ def render():
     code=code.replace(marker,marker+'\n#include "../../Include/bot-cua-toi-1/Bot1StartupTail.mqh"',1)
     marker='#include "../../Include/bot-cua-toi-1/Bot1StartupTail.mqh"'
     at=code.rindex(marker)
-    declarations='''datetime TailBar(const string symbol,const ENUM_TIMEFRAMES frame,const int shift);
+    declarations='''void MockOpenFields(const uchar &show,const uchar &tester,const int &seed,const string &symbol,const double &balance,const double &volume,
+   const int &mode,const double &risk,const double &strategy_risk,const int &step,const Bot1NewsEvents &events,
+   const uchar &nfp_enabled,const int &nfp_after,const uchar &ir_enabled,const int &ir_after,const uchar &cpi_enabled,const int &cpi_after,
+   Bot1NewsSelection &selection,ulong &ticket);
+datetime TailBar(const string symbol,const ENUM_TIMEFRAMES frame,const int shift);
 double TailBalance(const ENUM_ACCOUNT_INFO_DOUBLE property);
 string TailDouble(const double value,const int digits=8);
 string TailInteger(const long value,const int width=0,const ushort fill=32);
@@ -54,7 +58,9 @@ bool TailObject(const long chart,const string name,const ENUM_OBJECT_PROPERTY_ST
 #define DoubleToString TailDouble
 #define IntegerToString TailInteger
 #define ObjectSetString TailObject
+#define Bot1UpdateOpenStatusPanelFields MockOpenFields
 #include "../../Include/bot-cua-toi-1/Bot1DispatchTail.mqh"
+#undef Bot1UpdateOpenStatusPanelFields
 #undef iTime
 #undef AccountInfoDouble
 #undef DoubleToString
@@ -67,7 +73,13 @@ bool TailObject(const long chart,const string name,const ENUM_OBJECT_PROPERTY_ST
     code=code.replace(marker,'BankReply=Value((ulong)FileReadLong(file));ObjectReply=FileReadInteger(file);ObjectError=FileReadInteger(file);LogicalError=0;'+marker)
     start=code.index('Result=Bot1InitializeStartupTail(');end=code.index(';',start)+1
     code=code[:start]+'Bot1FinishDispatch(Show,Tester,Seed,TradeSymbol,Balance,P,Events,Windows,Selection,LastTicket,Wins,Losses,PreviousM5,BalanceCalls,CachedBalance);Result=0;'+code[end:]
-    mocks='''datetime TailBar(const string symbol,const ENUM_TIMEFRAMES frame,const int shift){Begin();long value=Times[Counts[23]%8];End(23,(ulong)frame,(ulong)(long)shift,(ulong)value,symbol);Effect(23);return (datetime)value;}
+    mocks='''void MockOpenFields(const uchar &show,const uchar &tester,const int &seed,const string &symbol,const double &balance,const double &volume,
+   const int &mode,const double &risk,const double &strategy_risk,const int &step,const Bot1NewsEvents &events,
+   const uchar &nfp_enabled,const int &nfp_after,const uchar &ir_enabled,const int &ir_after,const uchar &cpi_enabled,const int &cpi_after,
+   Bot1NewsSelection &selection,ulong &ticket)
+{Bot1NewsWindows w;w.nfp_enabled=nfp_enabled;w.nfp_after=nfp_after;w.interest_enabled=ir_enabled;w.interest_after=ir_after;w.cpi_enabled=cpi_enabled;w.cpi_after=cpi_after;
+ MockOpen(show,tester,seed,symbol,balance,volume,mode,risk,strategy_risk,step,events,w,selection,ticket);}
+datetime TailBar(const string symbol,const ENUM_TIMEFRAMES frame,const int shift){Begin();long value=Times[Counts[23]%8];End(23,(ulong)frame,(ulong)(long)shift,(ulong)value,symbol);Effect(23);return (datetime)value;}
 double TailBalance(const ENUM_ACCOUNT_INFO_DOUBLE property){Begin();double value=BankReply;End(24,(ulong)property,Bits(value));Effect(24);return value;}
 string TailDouble(const double value,const int digits){Begin();string result=DoubleToString(value,digits);End(25,Bits(value),(ulong)(long)digits,0,result);Effect(25);return result;}
 string TailInteger(const long value,const int width,const ushort fill){Begin();string result=IntegerToString(value,width,fill);End(26,(ulong)value,(ulong)(long)width,(ulong)fill,result);Effect(26);return result;}
