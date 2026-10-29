@@ -1,3 +1,19 @@
+Đã nối cả hai đường chọn mã: vòng chiến lược và đánh giá trực tiếp,
+cùng đi tới bảng/số dư và trả về. `b3-tick-trade-flow-20261030-r4`
+khớp **10/10 ca**, 30.305 lời gọi; 25 lượt đánh giá gồm 7 lượt trực
+tiếp, 136 lần gửi giả, 4 lần sửa và 1 lần đóng. Có mã không nhận
+diện, mã viết khác hoa/thường, chuỗi rỗng/NULL và vị thế cùng mã.
+`Bot3RunTickTradeFlow` gọi trực tiếp với chỉ số/cờ `0,0` như
+`0x19d03`; nhánh này không chạy chuẩn bị, quét hiện diện hoặc cập
+nhật thống kê từng chiến lược. Giá trị trả về chỉ cho biết đường
+đã chọn: `true` là vòng chiến lược, `false` là đánh giá trực tiếp.
+Đã đồng bộ bản sao mã dự phòng với mã biểu đồ; bộ kiểm cũng cấp
+cùng mã biểu đồ cho hai phía, kể cả NULL.
+Nguồn kiểm và bộ ghép toàn tệp `.mqh` đều **0 lỗi, 0 cảnh báo**.
+Trạng thái chuẩn bị ban đầu còn được cấp trong bộ kiểm; chưa nối
+khởi động, phần trước `0x19550`, đủ nhánh lỗi hoặc so hai EA đầy đủ.
+[Kết quả tại máy](bang-chung/kiem-quan-ly-vi-the/b3-tick-trade-flow-20261030-r4/comparison.json).
+
 Đã nối chọn mã giá → dọn bảng dừng/chốt lời ảo → vòng chiến lược
 → lịch sử/bảng/số dư → trả về: `b3-configured-real-trading-20261030-r2`
 khớp **22/22 ca**, 37.596 lời gọi, 24 lượt đánh giá và 162 lần gửi giả.

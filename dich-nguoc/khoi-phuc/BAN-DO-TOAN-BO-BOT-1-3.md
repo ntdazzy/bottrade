@@ -4,7 +4,14 @@ Trạng thái: **đang phân tích, chưa xác nhận đã hiểu toàn bộ EX5
 Quy tắc hiện hành nằm ở [AGENTS.md](../../AGENTS.md). Mọi phần chưa rõ
 phải được phân tích tiếp trước khi viết luật tương ứng.
 
-Cập nhật luồng bot 3: nối chọn mã/dọn bảng ảo vào vòng thật và
+Cập nhật luồng bot 3: `Bot3TickTradeFlow.mqh` nối cả đường vòng
+chiến lược và đường đánh giá trực tiếp từ `0x19550` tới trả về,
+khớp **10/10 ca** trong `b3-tick-trade-flow-20261030-r4`, gồm
+7 lượt trực tiếp. Trạng thái ban đầu vẫn được cấp; còn phần trước,
+nối khởi động, đủ nhánh lỗi, ảnh bảng và phép so hai EA hoàn chỉnh.
+[Nguồn/cách kiểm/giới hạn](bot-cua-toi-3/README.md).
+
+Cập nhật luồng bot 3 trước đó: nối chọn mã/dọn bảng ảo vào vòng thật và
 phần cuối, khớp **22/22 ca** ở `b3-configured-real-trading-20261030-r2`.
 Đã giữ cả chuỗi bổ sung nội bộ `0x6d200` và mã lỗi khi chuỗi rỗng/
 NULL; nguồn cài đặt của chuỗi này còn chưa xác định. Phạm vi gốc
