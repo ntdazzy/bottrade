@@ -1,3 +1,16 @@
+Đã nối vòng thật tới bảng và số dư cuối lượt, trả về tại `0x1fb77`:
+`b3-real-trading-tail-20261030-r2` khớp **9/9 ca**, 32.659 lời gọi,
+24 lượt đánh giá, 162 lần gửi giả, 6 lần sửa và 2 lần đóng.
+`Bot3DispatchTail.mqh` giữ đúng 9 hàng, đọc nến M5 hai lần khi đổi,
+làm mới số dư mỗi hai lượt và cách tràn bộ đếm như bản gốc.
+Có ca tắt bảng, chế độ kiểm thử, hàng đầu 255, lỗi ghi ô và vị thế
+mua/bán còn mở. Hai thân bảng chạy thật; dữ liệu không đặt lại ở
+điểm nối. Kiểm trả về và khôi phục đủ 15 thanh ghi của hàm ngoài.
+Nguồn kiểm và bộ ghép toàn tệp `.mqh` đều **0 lỗi, 0 cảnh báo**.
+Còn phần đầu điều phối trước `0x1a68e`, nối khởi động, ảnh bảng,
+đủ nhánh lỗi và phép so hai EA hoàn chỉnh.
+[Kết quả tại máy](bang-chung/kiem-quan-ly-vi-the/b3-real-trading-tail-20261030-r2/comparison.json).
+
 Đã ghép vòng 9 chiến lược với thân chuẩn bị, đánh giá và lịch sử
 thật: `b3-real-trading-loop-20261030-r2` khớp **14/14 ca**,
 72.514 lời gọi, 53 lượt đánh giá/trả về, 44 lượt lịch sử, 26 lượt

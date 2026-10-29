@@ -104,6 +104,7 @@
 #include "../../Include/bot-cua-toi-3/Bot3Withdrawal.mqh"
 #include "../../Include/bot-cua-toi-3/Bot3DailyLossGuard.mqh"
 #include "../../Include/bot-cua-toi-3/Bot3DispatchGate.mqh"
+#include "../../Include/bot-cua-toi-3/Bot3DispatchTail.mqh"
 #include "../../Include/bot-cua-toi-3/Bot3EvaluationBridge.mqh"
 #include "../../Include/bot-cua-toi-3/Bot3InitializationGate.mqh"
 #include "../../Include/bot-cua-toi-3/Bot3StartupSelectionContext.mqh"
