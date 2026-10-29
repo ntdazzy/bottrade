@@ -4,7 +4,14 @@ Trạng thái: **đang phân tích, chưa xác nhận đã hiểu toàn bộ EX5
 Quy tắc hiện hành nằm ở [AGENTS.md](../../AGENTS.md). Mọi phần chưa rõ
 phải được phân tích tiếp trước khi viết luật tương ứng.
 
-Cập nhật P04/P11/P24: bot 1 đã so vòng `0x12424..0x16730` qua
+Cập nhật P04/P11/P24/P29: bot 1 đã nối vòng thật qua phần cuối
+cập nhật bảng/số dư đến trả về `0x16da0`, khớp 8/8 ca trong
+`b1-real-trading-tail-20261029-r5`. Có 21 lượt đánh giá/lịch sử,
+42 yêu cầu gửi giả; giữ chung bộ nhớ và kiểm khôi phục khung gọi.
+Hai thân bảng cuối được ghi đối số/thay đổi kiểm tra; chưa chạy
+phần đầu chọn mã/dọn bảng hoặc toàn EA. [Phạm vi](bot-cua-toi-1/README.md).
+
+Cập nhật P04/P11/P24 trước đó: bot 1 đã so vòng `0x12424..0x16730` qua
 `Bot1StrategyDispatcher.mqh`, dùng thân chuẩn bị/đánh giá/lịch sử
 thật và giữ cùng trạng thái. Lượt `b1-real-trading-loop-20261029-r10`
 khớp 10/10 ca: 51 lần đánh giá, 43 lần lịch sử, 102 yêu cầu gửi giả.

@@ -1,3 +1,16 @@
+Đã nối tiếp vòng thật tới phần cuối cập nhật bảng/số dư và trả về:
+`b1-real-trading-tail-20261029-r5` khớp **8/8 ca**, 21 lượt đánh giá,
+21 lượt lịch sử, 42 yêu cầu gửi giả và 10.533 lời gọi dịch vụ.
+Kiểm cả tắt toàn bộ chiến lược, đổi/không đổi nến M5, bộ đếm tràn,
+bật/tắt bảng khi kiểm thử, chỉ số hàng và lỗi ghi ô bảng. Giữ chung
+bộ nhớ xuyên suốt `0x12424..0x16da0`; khung quay về được cấp trước
+chiến lược đầu tiên, rồi kiểm bản gốc tự khôi phục 11 thanh ghi.
+Hai thân bảng ở cuối dùng bộ ghi đủ đối số và thay đổi kiểm tra;
+thân bảng trong phần đánh giá vẫn chạy thật. Chưa gồm chọn mã/dọn
+bảng phía trước, khởi động, mọi nhánh lỗi và hai EA hoàn chỉnh.
+Nguồn kiểm `b1-real-trading-tail-check-20261029-r3`: **0 lỗi, 0 cảnh báo**.
+[Kết quả tại máy](bang-chung/kiem-quan-ly-vi-the/b1-real-trading-tail-20261029-r5/comparison.json).
+
 Đã nối vòng nhiều chiến lược với thân chuẩn bị, đánh giá và lịch sử
 thật: `b1-real-trading-loop-20261029-r10` khớp **10/10 ca**, 51 lượt
 đánh giá/trả về, 43 lượt lịch sử và 102 yêu cầu gửi lệnh giả.
