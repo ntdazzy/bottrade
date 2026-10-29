@@ -1,5 +1,17 @@
 # bot-cua-toi-2
 
+Đã phục hồi kiểm giới hạn số lệnh chờ của tài khoản:
+`Bot2OrderLimit.mqh`, **1.152/1.152 ca khớp** ở
+`b2-order-limit-check-20261030-r7`. Chạy nguyên thân gốc
+`0x3d640..0x3d690`; so ép số 64 bit xuống số 32 bit, số âm,
+ngưỡng bằng/vượt, thứ tự gọi và mã lỗi đo sau khi trả về.
+288 ca có giới hạn sau ép bằng 0 đều không hỏi tổng lệnh chờ.
+Mã lỗi/phản hồi dịch vụ được cấp trong bộ kiểm; chưa phải lỗi
+từ sàn thật hoặc chuỗi đặt lệnh đầy đủ. Bảy tệp `.mqh` biên dịch
+**0 lỗi, 0 cảnh báo**; nguồn kiểm `b2-order-limit-20261030-r3`,
+bộ ghép `b2-all-headers-api-20261030-r1`.
+[Kết quả tại máy](bang-chung/kiem-gioi-han-lenh/b2-order-limit-check-20261030-r7/comparison.json).
+
 Đã phục hồi phần gửi lệnh và tạo thông báo: **1.313/1.313 ca khớp**
 trong `b2-trade-send-20261029-r21`, gồm 112 ca giữ mã lỗi có sẵn.
 So nội dung yêu cầu/kết quả, chuỗi, đối số và thứ tự 12.806 lời gọi.
@@ -8,6 +20,7 @@ lệnh được cấp trong bộ kiểm; chưa gửi lên tài khoản hoặc gh
 
 | Phần | Bằng chứng gốc → nguồn | Cách kiểm và còn thiếu |
 |---|---|---|
+| Giới hạn lệnh chờ | `0x3d640..0x3d690` → `Bot2OrderLimit.mqh`; bên gọi `0x1d668`, `0x1e46d` | `kiem-gioi-han-lenh-bot-2.py`: giới hạn bằng 0 cho qua, còn lại so tổng lệnh `<` giới hạn; kiểm cả mã lỗi có sẵn/phản hồi được cấp. Chưa nối hai điểm gọi vào toàn luồng. |
 | Gửi lệnh/thông báo | `0x950`, `0x23930`, `0x24310`, `0x263d0`, `0x266d0` → `Bot2TradeSend.mqh`, `Bot2TradeMessages.mqh` | `kiem-gui-lenh-bot-2.py`: nguyên thân gốc và giải phóng chuỗi; so với MQL5. Chưa tạo lỗi cấp phát hoặc lỗi dịch vụ làm đổi mã lỗi; chưa ghép chuỗi đặt/sửa/hủy/đóng của toàn bot. |
 
 [Kết quả tại máy](bang-chung/kiem-gui-lenh/b2-trade-send-20261029-r21/comparison.json).
