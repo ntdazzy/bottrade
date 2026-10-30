@@ -41,6 +41,11 @@ def main():
         for key in ['sources_sha256','helpers_sha256']:
             for n,digest in run[key].items():exact(home/'source/MQL5'/n if key=='sources_sha256' else ROOT/n,digest)
         require(sha((folder/'original-results.bin').read_bytes())==run['result_sha256']==actual['result_sha256']==sha((folder/'mql5-results.bin').read_bytes()),'LOCAL_RESULTS_DIFFER')
+        if report.get('clock_and_trading_same_memory'):
+            require(sha((folder/'clock-api-fixtures.bin').read_bytes())==run['clock_fixtures_sha256']==actual['clock_fixtures_sha256'],'JOINED_CLOCK_FIXTURES_CHANGED')
+            native_clock=(folder/'clock-original-results.bin').read_bytes();mql_clock=(folder/'clock-mql5-results.bin').read_bytes()
+            require(sha(native_clock)==run['clock_result_sha256'] and sha(mql_clock)==actual['clock_result_sha256'] and native_clock==mql_clock,'JOINED_CLOCK_RESULTS_CHANGED')
+            require(len(native_clock)==12+88*report['cases'] and native_clock[:12]==__import__('struct').pack('<3i',0x54434c31,1,report['cases']),'JOINED_CLOCK_RESULT_SHAPE')
         results.append(dict(bot=bot,run=name,cases=report['cases']))
     clocks=[]
     for value,controller in [(v,False) for v in a.clock_run]+[(v,True) for v in a.controller_run]:

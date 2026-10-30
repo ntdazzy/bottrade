@@ -1,3 +1,20 @@
+Đã nối chọn giờ vào chặn lỗ ngày, H1, hai đường giao dịch và trả
+về: `Bot1TimedTickFlow.mqh`, lượt `b1-timed-tick-flow-20261030-r2`
+khớp **15/15 ca**, 50 lượt đánh giá/trả về, 104 yêu cầu gửi giả.
+Giữ cùng máy, vùng nhớ và vùng cấp chuỗi từ `0x1128e` đến
+`0x16da0`; giờ UTC tại `0x68320` được chuyển đúng sang bộ lọc tin.
+So riêng cả dấu vết giờ (419 lời gọi, 10 HTTP giả) và dấu vết
+giao dịch (18.267 lời gọi), cùng kết quả tại điểm ghép/cuối lượt.
+Có thử lại, dự phòng GMT, dùng cache, mùa hè, chế độ kiểm thử,
+hai đường giao dịch và 6 ca chặn lỗ ngày thoát sớm. Nguồn kiểm
+`b1-timed-tick-flow-check-20261030-r1` và bộ ghép
+`b1-all-headers-api-20261030-r6`: **0 lỗi, 0 cảnh báo**.
+R2 dùng lại kết quả MQL5 r1 sau kiểm đúng nguồn/ca/bản dựng/tệp;
+kiểm Git bổ sung cả hai kênh kết quả. Trạng thái/khung gọi và
+phản hồi dịch vụ vẫn được cấp. Còn vốn/quyền dùng trước `0x1128e`,
+khởi động, đầy đủ nhánh lỗi, ảnh bảng và hai EA hoàn chỉnh.
+[Kết quả tại máy](bang-chung/kiem-quan-ly-vi-the/b1-timed-tick-flow-20261030-r2/comparison.json).
+
 Đã phục hồi điều khiển chọn giờ `Bot1BrokerTimeController.mqh`:
 `b1-broker-time-controller-20261030-r1` khớp **1.150/1.150 ca**,
 37.942 lời gọi. Chạy liên tục mã gốc `0x1128e..0x11bd6`, gồm

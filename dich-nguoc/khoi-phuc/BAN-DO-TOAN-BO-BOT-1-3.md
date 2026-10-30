@@ -4,6 +4,13 @@ Trạng thái: **đang phân tích, chưa xác nhận đã hiểu toàn bộ EX5
 Quy tắc hiện hành nằm ở [AGENTS.md](../../AGENTS.md). Mọi phần chưa rõ
 phải được phân tích tiếp trước khi viết luật tương ứng.
 
+Cập nhật luồng bot 1: chọn giờ đã nối tới chặn lỗ ngày, H1, hai
+đường giao dịch, bảng và trả về `0x1128e..0x16da0`; khớp
+**15/15 ca**, 50 lượt đánh giá trong `b1-timed-tick-flow-20261030-r2`.
+Hai kênh ghi giờ/giao dịch dùng cùng máy và vùng nhớ; không đặt
+lại trạng thái tại điểm nối. Còn vốn/quyền dùng trước đó, khởi
+động và toàn EA. [Nguồn và bằng chứng](bot-cua-toi-1/README.md).
+
 Cập nhật điều khiển giờ bot 1: `0x1128e..0x11bd6` đã nối nguyên
 hàm mùa hè Mỹ và lấy độ lệch giờ trong cùng bộ nhớ; khớp
 **1.150/1.150 ca** ở `b1-broker-time-controller-20261030-r1`.
