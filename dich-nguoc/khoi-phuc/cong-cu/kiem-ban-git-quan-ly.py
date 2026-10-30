@@ -1,6 +1,7 @@
 """Read-only publication check for exact management sources and scoped evidence.
 From the workspace root: --manifest FILE --case-run BOT:RUN [--compile-only BOT:BUILD]
 Use --clock-run BOT:RUN for the broker-time-offset function comparisons.
+Use --controller-run BOT:RUN for the clock-selection controller comparisons.
 Default checks the staged index; --ref HEAD checks the committed tree.
 """
 import argparse,hashlib,importlib.util,json,re,subprocess
@@ -24,7 +25,7 @@ def closure(path,base):
         pending.extend((current.parent/n).resolve() for n in re.findall(r'^\s*#include\s+"([^"]+)"',current.read_text(encoding='utf-8-sig'),re.M))
     return seen
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--manifest',type=Path,required=True);p.add_argument('--case-run',action='append',default=[]);p.add_argument('--clock-run',action='append',default=[]);p.add_argument('--compile-only',action='append',default=[]);p.add_argument('--ref',default='');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--manifest',type=Path,required=True);p.add_argument('--case-run',action='append',default=[]);p.add_argument('--clock-run',action='append',default=[]);p.add_argument('--controller-run',action='append',default=[]);p.add_argument('--compile-only',action='append',default=[]);p.add_argument('--ref',default='');a=p.parse_args()
     require(Path.cwd().resolve()==WORK.resolve(),'RUN_FROM_WORKSPACE_ROOT')
     count=0
     def exact(path,digest):
@@ -42,10 +43,10 @@ def main():
         require(sha((folder/'original-results.bin').read_bytes())==run['result_sha256']==actual['result_sha256']==sha((folder/'mql5-results.bin').read_bytes()),'LOCAL_RESULTS_DIFFER')
         results.append(dict(bot=bot,run=name,cases=report['cases']))
     clocks=[]
-    if a.clock_run:
-        spec=importlib.util.spec_from_file_location('clock_publication',ROOT/'cong-cu/kiem-gio-chuan-bot-1-3.py');clock=importlib.util.module_from_spec(spec);spec.loader.exec_module(clock)
-    for value in a.clock_run:
-        bot,name=pair(value);home=ROOT/f'bot-cua-toi-{bot}';folder=home/'bang-chung/kiem-gio-chuan'/name;identity=clock.identity(bot);rows=clock.cases();report=read(folder/'comparison.json');baseline=read(folder/'baseline.json')
+    for value,controller in [(v,False) for v in a.clock_run]+[(v,True) for v in a.controller_run]:
+        bot,name=pair(value);home=ROOT/f'bot-cua-toi-{bot}';file=f'kiem-chon-gio-bot-{bot}.py' if controller else 'kiem-gio-chuan-bot-1-3.py'
+        spec=importlib.util.spec_from_file_location('clock_publication',ROOT/'cong-cu'/file);clock=importlib.util.module_from_spec(spec);spec.loader.exec_module(clock)
+        folder=home/('bang-chung/kiem-chon-gio' if controller else 'bang-chung/kiem-gio-chuan')/name;identity=clock.identity() if controller else clock.identity(bot);rows=clock.cases();report=read(folder/'comparison.json');baseline=read(folder/'baseline.json')
         require(all(baseline[k]==v for k,v in identity.items()) and (folder/'cases.bin').read_bytes()==clock.encode(rows),'CLOCK_BASELINE_CHANGED')
         require(report['failed']==0 and report['matched']==report['cases']==len(rows)>0 and all(report[k]==v for k,v in clock.SCOPE.items()),'CLOCK_CASES_OR_SCOPE_CHANGED')
         for key in ['sources_sha256','helpers_sha256']:
@@ -55,9 +56,12 @@ def main():
             require(run['result_sha256']==clock.sha(folder/(side+'-results.bin')) and run['fixtures_sha256']==clock.sha(folder/'api-fixtures.bin'),'CLOCK_OUTPUT_CHANGED')
         native,mql=[clock.results(folder/(side+'-results.bin'),len(rows)) for side in ['original','mql5']];require(native==mql,'CLOCK_RESULTS_DIFFER')
         actual=read(folder/'mql5-run.json');receipt=home/'bang-chung/bien-dich'/actual['build']/'bien-nhan.json';build=read(receipt)
-        require(clock.sha(receipt)==actual['build_receipt_sha256'] and build['errors']==build['warnings']==0 and build['target']==f'Scripts/bot-cua-toi-{bot}/Bot{bot}BrokerTimeOffsetCheck.mq5','CLOCK_BUILD_CHANGED')
+        check='BrokerTimeControllerCheck' if controller else 'BrokerTimeOffsetCheck'
+        require(clock.sha(receipt)==actual['build_receipt_sha256'] and build['errors']==build['warnings']==0 and build['target']==f'Scripts/bot-cua-toi-{bot}/Bot{bot}{check}.mq5','CLOCK_BUILD_CHANGED')
         require(all(build['sources_sha256'][n]==v for n,v in identity['sources_sha256'].items()) and clock.sha(receipt.parent/Path(build['target']).with_suffix('.ex5').name)==build['binary_sha256'],'CLOCK_BUILD_BYTES_CHANGED')
-        clock.Native(bot,[]);clocks.append(dict(bot=bot,run=name,cases=len(rows)))
+        if controller:clock.Native([])
+        else:clock.Native(bot,[])
+        clocks.append(dict(bot=bot,run=name,cases=len(rows),controller=controller))
     for value in a.compile_only:
         bot,name=pair(value);home=ROOT/('bot-cua-toi-'+str(bot));receipt=home/'bang-chung/bien-dich'/name/'bien-nhan.json';build=read(receipt)
         require(type(build['errors']) is int and build['errors']==build['warnings']==0,'BUILD_NOT_CLEAN')

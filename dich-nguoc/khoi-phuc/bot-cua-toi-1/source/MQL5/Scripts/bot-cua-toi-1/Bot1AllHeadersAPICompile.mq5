@@ -115,4 +115,5 @@
 #include "../../Include/bot-cua-toi-1/Bot1HourlyTickFlow.mqh"
 #include "../../Include/bot-cua-toi-1/Bot1DailyTickFlow.mqh"
 #include "../../Include/bot-cua-toi-1/Bot1BrokerTimeOffset.mqh"
+#include "../../Include/bot-cua-toi-1/Bot1BrokerTimeController.mqh"
 void OnStart() { Print("Bot1AllHeadersAPICompile"); }

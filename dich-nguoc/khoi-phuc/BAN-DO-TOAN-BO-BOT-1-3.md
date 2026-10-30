@@ -4,6 +4,13 @@ Trạng thái: **đang phân tích, chưa xác nhận đã hiểu toàn bộ EX5
 Quy tắc hiện hành nằm ở [AGENTS.md](../../AGENTS.md). Mọi phần chưa rõ
 phải được phân tích tiếp trước khi viết luật tương ứng.
 
+Cập nhật điều khiển giờ bot 1: `0x1128e..0x11bd6` đã nối nguyên
+hàm mùa hè Mỹ và lấy độ lệch giờ trong cùng bộ nhớ; khớp
+**1.150/1.150 ca** ở `b1-broker-time-controller-20261030-r1`.
+So cache Mỹ/Châu Âu, thử lại/lỗi, giờ tự động/thủ công và cả
+9 trường trước từng lời gọi. Còn nối vốn/quyền dùng phía trước,
+chặn lỗ ngày phía sau và toàn EA. [Bằng chứng](bot-cua-toi-1/README.md).
+
 Cập nhật phần giờ của bot 1/3: phục hồi hàm đọc phản hồi trang
 giờ chuẩn và tính độ lệch nguyên giờ, `0x17d20` / `0x20150`.
 Hai bản khớp **685/685 ca mỗi bot**, gồm lỗi đổi giờ ngay lần

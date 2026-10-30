@@ -1,3 +1,19 @@
+Đã phục hồi điều khiển chọn giờ `Bot1BrokerTimeController.mqh`:
+`b1-broker-time-controller-20261030-r1` khớp **1.150/1.150 ca**,
+37.942 lời gọi. Chạy liên tục mã gốc `0x1128e..0x11bd6`, gồm
+nguyên hàm mùa hè Mỹ và hàm lấy giờ qua phản hồi trang; không
+đặt lại bộ nhớ giữa các phần. So 9 trường trạng thái trước từng
+lời gọi và cuối lượt, chuyển mùa Mỹ/Châu Âu, thử lại 2.000 ms,
+lỗi `999`, chế độ kiểm thử và số nguyên sát biên. Giữ đúng
+nhân 32 bit cho giờ nhập tay, nhân 64 bit cho giờ tự tìm và
+dùng thẳng `TimeGMT()` khi phải dự phòng. Nguồn kiểm
+`b1-broker-time-controller-check-20261030-r1` và bộ ghép
+`b1-all-headers-api-20261030-r5`: **0 lỗi, 0 cảnh báo**.
+Khung gọi/phản hồi dịch vụ được cấp; chưa nối phần vốn/quyền
+dùng phía trước hoặc chặn lỗ ngày phía sau, chưa chạy mạng/
+hộp thoại thật, chưa kiểm hết lỗi cấp phát/đổi ngày không ghi.
+[Kết quả tại máy](bang-chung/kiem-chon-gio/b1-broker-time-controller-20261030-r1/comparison.json).
+
 Đã phục hồi hàm lấy độ lệch giờ từ phản hồi trang giờ chuẩn:
 `Bot1BrokerTimeOffset.mqh`, nguyên thân `0x17d20..0x18789`.
 Lượt `b1-broker-time-offset-20261030-r5` khớp **685/685 ca**,
