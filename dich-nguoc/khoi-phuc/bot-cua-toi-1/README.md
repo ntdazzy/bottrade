@@ -1,3 +1,20 @@
+Đã nối cập nhật vốn vào luồng tới cuối lượt: `Bot1AccountPrefix.mqh`
+và `Bot1AccountTickFlow.mqh`, chạy nguyên mã `0x11176..0x16da0`.
+`b1-account-tick-flow-20261030-r1` khớp **28/28 ca**; 52 lượt
+đánh giá/trả về, 88 lần gọi hàm rút tiền gốc, 94 yêu cầu gửi giả.
+So 19.302 lời gọi giao dịch/vốn và 916 lời gọi giờ, cùng bộ nhớ
+xuyên suốt. Có số dư/vốn thực, mức vốn cao nhất, vốn đặt tay,
+rút tiền/không đủ 60 giây/lỗi chọn lịch sử, lỗi được giữ qua
+phần giờ, số 0/âm/NaN và chế độ nến không dấu. Hai cờ được gán
+đúng `candle_enabled`, giữ nguyên khung nến. Phần đầu không tự
+đổi vốn 0 thành 0,01 hoặc tính khối lượng sớm hơn mã gốc.
+Nguồn kiểm `b1-account-tick-flow-check-20261030-r1` và bộ ghép
+`b1-all-headers-api-20261030-r7`: **0 lỗi, 0 cảnh báo**.
+Trạng thái/khung gọi và phản hồi dịch vụ vẫn được cấp. Còn cổng
+đầu/quyền dùng trước `0x11176`, khởi động, đủ nhánh lỗi, ảnh
+bảng và phép so hai EA hoàn chỉnh.
+[Kết quả tại máy](bang-chung/kiem-quan-ly-vi-the/b1-account-tick-flow-20261030-r1/comparison.json).
+
 Đã nối chọn giờ vào chặn lỗ ngày, H1, hai đường giao dịch và trả
 về: `Bot1TimedTickFlow.mqh`, lượt `b1-timed-tick-flow-20261030-r2`
 khớp **15/15 ca**, 50 lượt đánh giá/trả về, 104 yêu cầu gửi giả.

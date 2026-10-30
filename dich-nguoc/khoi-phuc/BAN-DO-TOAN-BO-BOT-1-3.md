@@ -4,6 +4,13 @@ Trạng thái: **đang phân tích, chưa xác nhận đã hiểu toàn bộ EX5
 Quy tắc hiện hành nằm ở [AGENTS.md](../../AGENTS.md). Mọi phần chưa rõ
 phải được phân tích tiếp trước khi viết luật tương ứng.
 
+Cập nhật luồng bot 1: đã nối vốn/số dư, rút tiền, mức vốn cao
+nhất, vốn đặt tay và hai cờ nến từ `0x11176` tới trả về
+`0x16da0`; khớp **28/28 ca** ở `b1-account-tick-flow-20261030-r1`.
+Giữ trạng thái qua giờ, chặn lỗ ngày, H1 và giao dịch; không
+thêm phần tính khối lượng vào đầu lượt. Còn cổng đầu/quyền dùng,
+khởi động và toàn EA. [Nguồn và bằng chứng](bot-cua-toi-1/README.md).
+
 Cập nhật luồng bot 1: chọn giờ đã nối tới chặn lỗ ngày, H1, hai
 đường giao dịch, bảng và trả về `0x1128e..0x16da0`; khớp
 **15/15 ca**, 50 lượt đánh giá trong `b1-timed-tick-flow-20261030-r2`.
