@@ -17,6 +17,8 @@ Thumbs.db
 /dich-nguoc/khoi-phuc/bot-cua-toi-*/bang-chung/
 /dich-nguoc/khoi-phuc/**/tested-sources/
 /dich-nguoc/khoi-phuc/danh-gia-claude/
+# Embedded authorization data contains account identifiers and a request key.
+/dich-nguoc/khoi-phuc/bot-cua-toi-1/source/MQL5/Include/bot-cua-toi-1/Bot1AuthorizationData.private.mqh
 /dich-nguoc/khoi-phuc/doi-chung-mt5/**/*.bin
 /dich-nguoc/khoi-phuc/doi-chung-mt5/**/*.ex5
 /dich-nguoc/khoi-phuc/doi-chung-mt5/**/*.log
@@ -27,3 +29,45 @@ Thumbs.db
 /dich-nguoc/khoi-phuc/bot-cua-toi-1/phan-tich/chuong-trinh-chinh/profile-parameters-20261026-r1/b1-runtime-profile-*/
 /dich-nguoc/khoi-phuc/bot-cua-toi-1/phan-tich/chuong-trinh-chinh/profile-parameters-20261026-r1/b1-check-preload-20261026-r?/
 /dich-nguoc/khoi-phuc/bot-cua-toi-1/phan-tich/chuong-trinh-chinh/profile-parameters-20261026-r1/b1-probe-20261027-*/
+
+
+# Local generated caches and sensitive machine files (2026-11-30)
+**/__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+*.log
+*.cache
+*.tst
+*.opt
+*.tkc
+*.hcc
+*.hcs
+*.hc
+*.fxt
+*.hst
+Desktop.ini
+!.env.sample
+*.pem
+*.key
+*.pfx
+*.p12
+credentials*.json
+accounts*.dat
+# Local-only mappings and generated tester output
+/.local-real-map.txt
+/dich-nguoc/.local/
+**/Tester/cache/
+**/Tester/logs/
+**/generated_*_quotes.bin
+
+# GIT-SCOPE: keep third-party EA binaries and local packages out of Git.
+*.ex4
+*.ex5
+*.exe
+*.dll
+*.pyd
+*.bin
+/market-demo-chuan/
+/dich-nguoc/khoi-phuc/**/danh-gia-claude/
